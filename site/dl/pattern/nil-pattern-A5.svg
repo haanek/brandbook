@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-2);
+        opacity: .5;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-25.22" y1="551.66" x2="1205.07" y2="551.66" gradientUnits="userSpaceOnUse">
+      <stop offset=".07" stop-color="#95c83d"/>
+      <stop offset=".93" stop-color="#95c83d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="189.58" y1="996.44" x2="405.05" y2="412.4" xlink:href="#linear-gradient"/>
+  </defs>
+  <polygon class="cls-2" points="-25.22 1097.22 1205.07 -9.12 1205.07 1112.44 -25.22 1097.22"/>
+  <polygon class="cls-1" points="1165.88 25.13 -64.41 1131.48 -64.41 9.91 1165.88 25.13"/>
+</svg>

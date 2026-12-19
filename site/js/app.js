@@ -1,0 +1,273 @@
+{
+const V = window.VEC, T = window.T, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let lang = 'en'; // English by default; the frame stays right-to-left in both languages
+try { if (localStorage.getItem('nil-text') === 'fa') lang = 'fa'; } catch {}
+const t = o => o[lang];
+let uid = 0;
+
+/* ---------- logo artwork, paths exactly as in NIL Logo Kit ---------- */
+const FA = '<path d="M926.93,465.28h-95.88c-39.83,0-77.68-17.21-103.88-47.21l-40.06-45.91c-17.21-19.7-42.08-31-68.22-31h-127.43v-47.33h127.43c39.83,0,77.68,17.21,103.88,47.21l40.06,45.91c17.21,19.7,42.08,31,68.22,31h95.88v47.33Z"/><path d="M324.2,465.28h-102.14v-47.33h102.14c40.03,0,72.6-32.57,72.6-72.6v-123.37h47.33v123.37c0,66.13-53.8,119.93-119.93,119.93Z"/><rect x="491.46" y="417.95" width="146.88" height="47.33"/><rect x="879.6" y="293.83" width="47.33" height="68"/>';
+const EN = '<path d="M926.93,465.19h-102.06c-66.08,0-119.85-53.76-119.85-119.85v-123.28h47.3v123.28c0,40,32.55,72.55,72.55,72.55h102.06v47.3Z"/><rect x="602.03" y="222.07" width="47.3" height="243.13"/><path d="M499.03,222.07v124.03h-11.35c-26.13,0-50.98-11.29-68.18-30.99l-40.05-45.86c-26.16-29.98-63.99-47.18-103.79-47.18h-53.61v243.13h47.3v-195.83h6.31c26.14,0,50.98,11.29,68.16,30.99l40.05,45.87c26.17,29.98,64,47.18,103.8,47.18h11.35v71.8h47.3v-243.13h-47.3Z"/>';
+const BI = '<path d="M824.77,718.73h-87.27c-56.5,0-102.48-45.97-102.48-102.48v-105.41h40.44v105.41c0,34.21,27.83,62.03,62.03,62.03h87.27v40.44Z"/><rect x="546.96" y="510.84" width="40.44" height="207.89"/><path d="M458.89,510.84v106.05h-9.71c-22.34,0-43.59-9.66-58.29-26.49l-34.24-39.22c-22.37-25.64-54.71-40.34-88.75-40.34h-45.84v207.89h40.44v-167.45h5.39c22.35,0,43.59,9.65,58.28,26.49l34.24,39.22c22.38,25.64,54.73,40.34,88.76,40.34h9.71v61.39h40.44v-207.89h-40.44Z"/><path d="M824.56,429.95h-81.93c-34.03,0-66.38-14.7-88.76-40.34l-34.23-39.23c-14.71-16.83-35.95-26.49-58.29-26.49h-108.89v-40.44h108.89c34.03,0,66.38,14.7,88.76,40.34l34.23,39.23c14.71,16.83,35.95,26.49,58.29,26.49h81.93v40.44Z"/><path d="M309.55,429.95h-87.27v-40.44h87.27c34.2,0,62.03-27.83,62.03-62.03v-105.41h40.44v105.41c0,56.5-45.97,102.48-102.48,102.48Z"/><rect x="452.47" y="389.51" width="125.5" height="40.44"/><rect x="784.12" y="283.46" width="40.44" height="58.1"/>';
+const S1 = 'M471.19,467l57.61,66c31.18,35.73,76.29,56.23,123.72,56.23h124.74c9.05-28.14,14.05-58.09,14.05-89.23,0-160.89-130.43-291.31-291.31-291.31-129.74,0-239.56,84.87-277.26,202.08h124.74c47.42,0,92.53,20.5,123.72,56.23Z';
+const S2 = 'M500,791.31c129.74,0,239.56-84.87,277.26-202.08h-124.74c-47.42,0-92.53-20.5-123.72-56.23l-57.61-66c-31.19-35.73-76.29-56.23-123.72-56.23h-124.74c-9.05,28.14-14.05,58.09-14.05,89.23,0,160.89,130.43,291.31,291.31,291.31Z';
+const VB = { fa: '222.06 221.98 704.87 243.3', en: '222 222.07 704.93 243.13', bi: '222 222 602.8 496.8', sign: '208.69 208.69 582.62 582.62', lock: '190.2 190.2 1049.1 325.5' };
+const sign = (col = '#95c83d', attr = `viewBox="${VB.sign}"`, label = 'نشان نیل') => { const a = 'g' + (++uid), b = 'g' + (++uid);
+  return `<svg ${attr} class="signart" role="img" aria-label="${label}"><defs><linearGradient id="${a}" x1="222.74" x2="791.31" gradientUnits="userSpaceOnUse"><stop offset=".07" stop-color="${col}"/><stop offset=".93" stop-color="${col}" stop-opacity="0"/></linearGradient><linearGradient id="${b}" x1="208.69" x2="777.26" gradientUnits="userSpaceOnUse"><stop offset=".07" stop-color="${col}" stop-opacity="0"/><stop offset=".93" stop-color="${col}"/></linearGradient></defs><path class="h1" fill="url(#${a})" d="${S1}"/><path class="h2" fill="url(#${b})" d="${S2}"/></svg>`; };
+const art = (inner, vb, attr = '') => `<svg viewBox="${vb}" fill="currentColor" ${attr}>${inner}</svg>`;
+const logo = k => art({ fa: FA, en: EN, bi: BI }[k], VB[k], 'role="img" aria-label="NIL"');
+// lock-up positions from NIL7.svg and NIL8.svg
+const lockup = (k, col, cls = '') => `<svg viewBox="${VB.lock}" fill="currentColor" class="${cls}" role="img" aria-label="NIL">${art(k === 'fa' ? FA : EN, VB[k], 'x="190.24" y="248.98" width="602.28" height="207.9" preserveAspectRatio="none"')}${sign(col, `x="913.85" y="190.24" width="325.37" height="325.37" viewBox="${VB.sign}"`)}</svg>`;
+const wave = '<svg viewBox="0 0 305 125" fill="currentColor" aria-hidden="true"><path transform="translate(-491.46 -293.83) scale(1)" d="M926.93,465.28h-95.88c-39.83,0-77.68-17.21-103.88-47.21l-40.06-45.91c-17.21-19.7-42.08-31-68.22-31h-127.43v-47.33h127.43c39.83,0,77.68,17.21,103.88,47.21l40.06,45.91c17.21,19.7,42.08,31,68.22,31h95.88v47.33Z"/></svg>'.replace('0 0 305 125', '0 0 435.5 171.5');
+
+/* ---------- pieces ---------- */
+// One entry per photo: img/photo/<name>.webp for the page, dl/photo/nil-photo-<name>.png to download, label in T.cap.ph
+const PHOTOS = ['market', 'sport', 'cafe', 'travel'];
+const photo = k => `<figure class="shot"><div class="stage ph"><img src="img/photo/${k}.webp" alt="${t(T.cap.ph[k])}" loading="lazy"></div></figure>`;
+const stage = (inner, cls = '', cap = '') => `<figure><div class="stage ${cls}">${inner}</div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+const img = (s, alt = '') => `<img src="${s}" alt="${alt}" loading="lazy">`;
+const cmp = (vb, solid, lines) => `<div class="stage r cmp" data-cmp><div class="a"><svg viewBox="${vb}">${solid}</svg></div><div class="b"><svg viewBox="${vb}">${solid}<g class="lines">${lines}</g></svg></div><input type="range" min="0" max="100" value="0" step="1" aria-label="${t(T.ui.drag)}"><div class="bar"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5 2 11l5 6M15 5l5 6-5 6"/></svg></div></div><p class="cap">${t(T.ui.drag)}</p>`;
+const at = (inner, vb, x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}" fill="currentColor">${inner}</svg>`;
+const toggle = (fn, opts) => `<div class="bgs" data-${fn}>${opts.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${!i}">${l}</button>`).join('')}</div>`;
+const pair = (a, tag) => a.map(([x, y]) => `<div><dt>${t(x)}</dt><dd>${t(y)}</dd></div>`).join('');
+
+const red = '<svg class="x" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="27" y1="66" x2="73" y2="9"/></svg>';
+const crimes = () => {
+  const L = at(FA, VB.fa, 0, 90, 600, 207), G = '#95c83d', s = (x, y, w, h = w, c = G, extra = '') => sign(c, `x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${VB.sign}" ${extra}`);
+  const A = (b, vb = '0 0 1049 385') => `<svg class="art" viewBox="${vb}">${b}</svg>`;
+  const items = [
+    A(`<g fill="none" stroke="#000" stroke-width="7">${at(FA, VB.fa, 0, 90, 600, 207).replace('fill="currentColor"', 'fill="none" stroke="#000" stroke-width="5" overflow="visible"')}</g>` + s(724, 30, 325)),
+    A(at(FA, VB.fa, 224, 400, 600, 207) + s(370, 0, 325), '0 -10 1049 620'),
+    A('<rect y="30" width="660" height="325"/><g style="color:#fff">' + at(FA, VB.fa, 30, 90, 600, 207) + '</g>' + s(724, 30, 325)),
+    A(`<g style="color:${G}">${L}</g>` + s(724, 30, 325)),
+    A(at(FA, VB.fa, 0, 70, 720, 248) + s(800, 70, 248)),
+    A(at(BI, VB.bi, 80, 20, 420, 346) + s(600, 20, 346)),
+    A(`<g style="filter:drop-shadow(14px 20px 12px rgba(0,0,0,.45))">${L}${s(724, 30, 325)}</g>`),
+    A(at(FA, VB.fa, 130, 70, 440, 260).replace('viewBox', 'preserveAspectRatio="none" viewBox') + s(690, 0, 230, 385).replace('viewBox', 'preserveAspectRatio="none" viewBox')),
+    A(at(FA, VB.fa, 330, 260, 600, 207) + `<svg x="60" y="0" width="325" height="325" viewBox="${VB.sign}" overflow="visible" fill="none" stroke="${G}" stroke-width="5"><path d="${S1}"/></svg>`, '0 0 1049 470')];
+  return `<div class="three crime" data-see>${items.map((x, i) => stage(x + red, '', t(T.crimes[i]))).join('')}</div>`;
+};
+
+const sub = (k, col) => { const L = V[k], c = i => `<div class="stage ${i < 1 || i === 3 ? 'w' : ''}"><svg viewBox="${L[i].vb}" role="img" aria-label="NIL">${L[i].s}</svg></div>`;
+  return `<div class="subhead"><span class="tag" style="--tag:${col}">${k === 'biz' ? 'BUSINESS' : 'EXPERIENCE'}</span>${toggle('inv', [['', t(T.ui.white)], ['inv', t(T.ui.black)]])}</div><div class="subs" style="--tag:${col}">${c(0)}${c(3)}${c(1).replace('stage ', 'stage w ')}<div class="stage w s">${sign(col)}</div>${c(2).replace('stage ', 'stage w st ')}${c(4).replace('stage ', 'stage w st ')}</div>
+  <div class="gap"><button type="button" class="sw" data-copy="${col.toUpperCase()}" style="background:${col};min-height:130px;width:100%"><dl><dt>HEX</dt><dd>${col.toUpperCase()}</dd><dt>RGB</dt><dd>${[1, 3, 5].map(i => parseInt(col.substr(i, 2), 16)).join(' ')}</dd></dl><span class="ok">${t(T.ui.copied)}</span></button></div>`; };
+
+const spec = (en, word, ws, on) => `<div class="spec ${['', 'en', 'pd'][+en]}" data-spec><div class="w" style="font-weight:${on}">${word}</div><div class="weights">${ws.map(([n, w]) => `<button type="button" data-w="${w}" aria-pressed="${w === on}" style="font-weight:${w}">${n}</button>`).join('')}</div></div>`;
+const glyphs = (rows, en) => `<div class="glyphs ${en ? 'en' : ''}">${rows.map((r, i) => `${i ? '<i class="br"></i>' : ''}${r.split(' ').map(c => `<span${i === rows.length - 1 ? ' class="d"' : ''}>${c}</span>`).join('')}`).join('')}</div>`;
+
+const FILES = {
+  logo: ['sign', ...['logotype', 'lockup'].flatMap(a => ['fa', 'en'].flatMap(b => ['black', 'white'].map(c => `${a}-${b}-${c}`))), 'logotype-bilingual-black', 'logotype-bilingual-white'],
+  pattern: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'B3'].map(x => 'pattern-' + x),
+  pictogram: V.pic.flatMap(p => [p.n + '-black', p.n + '-white'])
+};
+const FONTS = [
+  ['yekan', 'YekanBakh', 'یکان‌بخ', 'Yekan', 'ttf', ['Thin', 'Light', 'Regular', 'SemiBold', 'Bold', 'ExtraBold', 'Black', 'ExtraBlack']],
+  ['peyda', 'Peyda', 'پیدا', 'Peyda', 'ttf', ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black']],
+  ['mark', 'MarkPro', 'Mark Pro', 'Mark', 'otf', ['Thin', 'ExtraLight', 'ExtraLightItalic', 'Light', 'Regular', 'Italic', 'Book', 'BookItalic', 'Medium', 'MediumItalic', 'Bold', 'BoldItalic', 'Heavy', 'HeavyItalic', 'Black', 'BlackItalic']]];
+const fontPath = (f, w) => `dl/font/${f[1]}-${w}.${f[4]}`;
+const fontRows = () => FONTS.map(f => `<div class="ff"><div class="fh"><b style="font-family:${f[3]}"${f[0] === 'mark' ? ' dir="ltr"' : ''}>${f[2]}</b><button type="button" class="btn zip" data-zip="${f[0]}">${t(T.cap.fam)}</button></div><div class="fw">${f[5].map(w => `<button type="button" data-save="${fontPath(f, w)}">${w.replace(/([a-z])([A-Z])/g, '$1 $2')}</button>`).join('')}</div></div>`).join('');
+// [preview, identity, kind, [[label, file], …]]
+const ST = [
+  ...[['group', 'group'], ['card', 'card'], ['exp', 'experience'], ['biz', 'business']].map(([k, n]) => [`img/bc-${k}.svg`, k, 'bc', [['PDF', `nil-visit-card-${n}.pdf`]]]),
+  ...[['card', 'card'], ['biz', 'business']].map(([k, n]) => [`img/lh-a4-${n}.webp`, k, 'lh', [['PDF', `nil-${n}-letterhead-a4-a5.pdf`], ['Word A4', `nil-${n}-letterhead-a4.docx`], ['Word A5', `nil-${n}-letterhead-a5.docx`]]]),
+  ...['a4', 'mal'].flatMap(s => [['card', 'card'], ['biz', 'business']].map(([k, n]) => [`img/env-${s}-${k}.svg`, k, s, [['PDF', `nil-${n}-envelope-${s === 'mal' ? 'malakhi' : s}.pdf`]]]))];
+const stRows = () => `<div class="dls wide">${ST.map(([p, k, kind, fs]) => `<div class="dl st"><div class="stage gray">${img(p, k + ' ' + kind)}</div><p class="nm">${who(k)}<span>${t(T.cap[kind])}</span></p><div class="act"><div>${fs.map(([l, f]) => `<button type="button" data-save="dl/stationery/${f}">${l}</button>`).join('')}</div></div></div>`).join('')}</div>`;
+const ZIPS = { all: () => [...Object.entries(FILES).flatMap(([k, a]) => a.flatMap(f => ['svg', 'png'].map(x => `dl/${k}/nil-${f}.${x}`))), ...FONTS.flatMap(f => f[5].map(w => fontPath(f, w))), ...ST.flatMap(s => s[3].map(x => 'dl/stationery/' + x[1])), ...ZIPS.photo()], photo: () => PHOTOS.map(k => `dl/photo/nil-photo-${k}.png`) };
+FONTS.forEach(f => ZIPS[f[0]] = () => f[5].map(w => fontPath(f, w)));
+const dls = k => `<div class="dls">${FILES[k].map(f => { const p = `dl/${k}/nil-${f}`; return `<div class="dl ${{ pattern: 'pat', pictogram: 'pict' }[k] || ''}"><div class="stage ${/white|pattern/.test(f) ? 'dark' : ''}">${img(p + '.svg', f)}</div><div class="act"><span>${f}</span><div><button type="button" data-save="${p}.svg">SVG</button><button type="button" data-save="${p}.png">PNG</button><button type="button" data-copysvg="${p}.svg">${t(T.cap.copy)}</button></div></div></div>`; }).join('')}</div>`;
+
+const IDS = { group: '#000', card: '#95c83d', exp: '#ff6e6e', biz: '#54bfed' };
+const who = (k, size = '') => `<span class="who"><i style="--c:${IDS[k]}"></i>${t(T.cap.ids[k])}${size}</span>`;
+const card = k => `<div class="bcard" style="--t:${IDS[k]}">${k === 'group' ? logo('en') : sign(IDS[k])}<div><b>${T.cap.cardT[0]}</b><span>${T.cap.cardT[1]}</span><em>${T.cap.cardT[2]}</em><em>${T.cap.cardT[3]}</em></div></div>`;
+
+/* ---------- section bodies ---------- */
+const B = T.brand;
+const body = {
+  'brand-essence': () => `<p class="say">${t(B.essence)}</p>`,
+  'brand-logic': () => `<ol class="chain" data-see><li class="track" aria-hidden="true"><i></i></li>${B.logic.map(x => `<li>${t(x)}</li>`).join('')}</ol>`,
+  'brand-role': () => `<dl class="defs">${pair(B.role)}</dl>`,
+  'brand-actors': () => `<dl class="defs">${pair(B.actors)}</dl>`,
+  'brand-values': () => B.values.map((v, i) => `<details${i ? '' : ' open'}><summary><b>${t(v.t)}</b><span>${t(v.s)}</span></summary><div class="in"><h3>${t(T.ui.action)}</h3><ul>${v.l.map(x => `<li>${t(x)}</li>`).join('')}</ul></div></details>`).join(''),
+  'brand-principles': () => `<dl class="defs">${pair(B.principles)}</dl>`,
+  'brand-personality': () => `<div class="two arch">${[0, 1].map(i => `<div class="stage ${i ? 'soft' : 'dark'}">${i ? '' : img(`dl/pattern/nil-pattern-${lang === 'fa' ? 'A7' : 'A4'}.svg`)}<b>${t(B.arch[i][0])}</b><p>${t(B.arch[i][1])}</p></div>`).join('')}</div>`,
+  'brand-story': () => `<div class="why">${B.why.map(([a, b]) => `<div><b>${a}</b><p>${t(b)}</p></div>`).join('')}</div>`,
+  'logo-sign': () => cmp('480 270 960 540', sign('#95c83d', `x="751.4" y="331.4" width="417.16" height="417.16" viewBox="${VB.sign}"`), V.cons_sign),
+  'logo-farsi': () => cmp('927 356 654 368', at(FA, VB.fa, 1031.5, 463.1, 445.5, 153.8), V.cons_fa),
+  'logo-english': () => cmp('336.6 355 658 370', at(EN, VB.en, 443, 463.1, 445.8, 153.8), V.cons_en),
+  'logo-lockups': () => `${stage(lockup('fa'), 'r mini')}<div class="two gap">${stage(lockup('en'), 'r mini')}${stage(logo('bi'), 'r mini')}</div>`,
+  'logo-space': () => `${stage(img('img/clear-lockup.svg', 'clear space'), 'r', t(T.cap.space1))}<div class="two gap">${stage(img('img/clear-logotype.svg', 'clear space'), 'r', t(T.cap.space2))}${stage(img('img/clear-sign.svg', 'clear space'), 'r', t(T.cap.space3))}</div>`,
+  'logo-partnership': () => stage(img('img/partnership.svg', 'Snapp! | NIL'), 'r'),
+  'logo-media': () => `<div class="two">${stage(img('img/media-grid.svg', 'media icon grid'), 'sq')}${stage(img('img/media-phone.svg', 'app icon on phone'), 'sq')}</div>`,
+  'logo-favicon': () => stage(img('img/favicon.svg', 'favicon in browser tab')),
+  'logo-color': () => `<div class="stage r colorstage"><div class="layer on" style="background:#fff" data-l="w"></div><div class="layer" style="background:#000" data-l="b"></div><div class="layer rainbow" data-l="c"></div>${lockup('fa')}</div>${toggle('logobg', [['w', t(T.ui.white)], ['b', t(T.ui.black)], ['c', t(T.ui.colorful)]])}`,
+  'logo-crimes': crimes,
+  'color-palette': () => `<div class="pal">${T.colors.map(c => `<button type="button" class="sw ${c.k || ''}" data-copy="${c.h}" style="background:${c.h};color:${c.w ? '#fff' : '#000'}${c.b ? ';box-shadow:inset 0 0 0 1px #d9d9d9' : ''}"><dl><dt>HEX</dt><dd>${c.h}</dd>${c.k ? `<dt>RGB</dt><dd>${c.r}</dd><dt>CMYK</dt><dd>${c.c}</dd>` : `<dt>RGB</dt><dd>${c.r}</dd>`}</dl><b>${t(c.n)}</b><span class="ok">${t(T.ui.copied)}</span></button>`).join('')}</div>`,
+  'color-usage': () => `<div class="use" data-see><div class="n">${lang === 'fa' ? '۹۰٪' : '90%'}</div><div class="g">${lang === 'fa' ? '۱۰٪' : '10%'}</div></div>`,
+  'typography-farsi': () => spec(0, 'کارت بانکی', [['Thin', 100], ['Light', 300], ['Regular', 400], ['Semi Bold', 600], ['Bold', 700], ['Extra Bold', 800], ['Black', 900], ['Extra Black', 950]], 700) + glyphs(['آ ا ب پ ت ث ج چ ح خ د ذ ر ز ژ', 'س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی', '۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹']),
+  'typography-english': () => spec(1, 'Mark Pro', [['Hairline', 250], ['Extra Light', 300], ['Light', 350], ['Regular', 400], ['Book', 450], ['Medium', 500], ['Bold', 700], ['Heavy', 800], ['Black', 900]], 700) + glyphs(['A B C D E F G H I J K L M', 'N O P Q R S T U V W X Y Z', 'a b c d e f g h i j k l m', 'n o p q r s t u v w x y z', '0 1 2 3 4 5 6 7 8 9'], 1),
+  'typography-peyda': () => spec(2, 'کارت ویزیت', [['Thin', 100], ['Extra Light', 200], ['Light', 300], ['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold', 700], ['Extra Bold', 800], ['Black', 900]], 800),
+  'pattern-gradient': () => { const a = [1, 2, 3, 4, 5, 6, 7], on = 6; return `<div class="pt" data-pt><div class="view">${a.map(i => `<img src="dl/pattern/nil-pattern-A${i}.svg" alt="Pattern A${i}" class="${i === on ? 'on' : ''}">`).join('')}</div><div class="thumbs">${a.map(i => `<button type="button" aria-label="Pattern A${i}" aria-pressed="${i === on}">${img(`dl/pattern/nil-pattern-A${i}.svg`)}</button>`).join('')}</div></div>`; },
+  'pattern-linear': () => `<div class="lin">${stage(img('dl/pattern/nil-pattern-B1.svg', 'Pattern B1'), 'r')}<div class="two gap">${stage(img('dl/pattern/nil-pattern-B2.svg', 'Pattern B2'), 'r dark')}${stage(img('dl/pattern/nil-pattern-B3.svg', 'Pattern B3'), 'r dark')}</div></div>`,
+  'icon-base': () => `<div class="two">${stage(img('img/icon-grid.webp', '24px grid'), 'sq')}${stage(img('img/icon-elements.webp', 'base elements'), 'sq').replace('<img', '<img style="object-fit:contain;padding:8%"')}</div>`.replace('<img src="img/icon-grid', '<img style="object-fit:contain;padding:8%" src="img/icon-grid'),
+  'icon-pictograms': () => `<div class="pics">${V.pic.map((p, i) => `<div><svg class="pc" viewBox="${p.vb}" fill="currentColor">${p.s}</svg><svg class="gr" viewBox="${V.grid[i].vb}">${V.grid[i].s}</svg></div>`).join('')}</div>${toggle('pics', [['', t(T.ui.white)], ['inv', t(T.ui.black)], ['grid', t(T.ui.showgrid)]])}`,
+  'icon-icons': () => `<div class="three icons">${V.ico.map(p => stage(`<svg viewBox="${p.vb}" fill="currentColor">${p.s}</svg>`, 'sq')).join('')}</div>`,
+  'photography-rules': () => `<ol class="rules">${T.photoRules.map(([a, b], i) => `<li><i>${(i + 1).toLocaleString(lang === 'fa' ? 'fa' : 'en')}</i><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>`,
+  'photography-samples': () => `<div class="four">${PHOTOS.map(photo).join('')}</div>`,
+  'subbrand-business': () => sub('biz', '#54bfed'),
+  'subbrand-experience': () => sub('exp', '#ff6e6e'),
+  'stationery-card': () => `<div class="bcset">${Object.keys(IDS).map(k => `<div><p class="name" style="--c:${IDS[k]}"><i></i>${t(T.cap.ids[k])}</p><div class="two">${stage(img(`img/bc-${k}.svg`, k + ' front'), 'paper wide', t(T.cap.cardF))}${stage(card(k), 'paper wide', t(T.cap.cardB))}</div></div>`).join('')}</div>`,
+  'stationery-letterhead': () => [['card', 'card'], ['business', 'biz']].map(([f, k]) => `<div class="group"><h3>${who(k)}</h3>${['a4', 'a5'].map((s, i) => `<div class="two keep ${i ? 'gap' : ''}">${stage(img(`img/lh-${s}-${f}.webp`, `${f} ${s} front`), `paper ${s}`, `<span class="szb">${s.toUpperCase()}</span> ${t(T.cap.out)}`)}${stage(img(`img/lb-${s}-${k}.svg`, `${f} ${s} back`), `paper ${s}`, `<span class="szb">${s.toUpperCase()}</span> ${t(T.cap.back)}`)}</div>`).join('')}</div>`).join('') + `<p class="missing">${t(T.cap.noLh)}</p>`,
+  'stationery-envelope': () => ['a4', 'mal'].map(s => `<div class="group"><h3>${t(T.cap[s])}</h3><div class="two">${['card', 'biz'].map(k => stage(img(`img/env-${s}-${k}.svg`, `${k} envelope`), 'paper wide', who(k))).join('')}</div></div>`).join('') + `<div class="group"><h3>${t(T.cap.flat)}</h3>${['a4', 'mal'].map((s, i) => `<div class="four ${i ? 'gap' : ''}">${['card', 'biz'].flatMap(k => ['out', 'in'].map(x => stage(img(`img/env-${s}-${k}-${x}.svg`, `${k} ${x}`), 'paper die', `${t(T.cap[s])}, ${t(T.cap[x === 'in' ? 'ins' : 'out'])}`))).join('')}</div>`).join('')}</div><p class="missing">${t(T.cap.noEnv)}</p>`,
+  'download-logo': () => `<button type="button" class="btn zip" data-zip="all">${t(T.cap.zip)}</button>${dls('logo')}`,
+  'download-font': fontRows,
+  'download-stationery': stRows,
+  'download-pattern': () => dls('pattern'),
+  'download-pictogram': () => dls('pictogram'),
+  'download-photo': () => `<button type="button" class="btn zip" data-zip="photo">${t(T.cap.zipPh)}</button><div class="dls">${PHOTOS.map(k => `<div class="dl shots">${photo(k)}<div class="act"><span>${t(T.cap.ph[k])}</span><div><button type="button" data-save="dl/photo/nil-photo-${k}.png">PNG</button></div></div></div>`).join('')}</div>`
+};
+const order = Object.keys(T.chapters), secsOf = c => Object.keys(T.sec).filter(s => s.startsWith(c + '-'));
+
+/* ---------- views ---------- */
+const PEEK = { photography: img('img/photo/market.webp'), brand: img('dl/pattern/nil-pattern-A3.svg'), logo: `<div style="width:52%">${sign()}</div>`, color: '<div style="width:100%;height:100%;background:linear-gradient(0deg,#95c83d 10%,#000 10%)"></div>', typography: '<div style="font-weight:900;font-size:min(13vw,190px);line-height:1.5">یک</div>', pattern: img('dl/pattern/nil-pattern-B2.svg'), icon: `<svg viewBox="${V.pic[2].vb}" fill="currentColor" width="52%">${V.pic[2].s}</svg>`, subbrand: `<svg viewBox="${V.exp[1].vb}" width="66%" style="--tag:#ff6e6e">${V.exp[1].s}</svg>`, stationery: `<div style="width:56%">${logo('fa')}</div>`, download: img('dl/pattern/nil-pattern-A5.svg') };
+const homeView = () => `<div class="chapter"><section class="cover"><div class="big">${sign()}</div><div class="covertext"><h1>${t(T.home.title)}</h1><p>${t(T.home.p)}</p></div></section>
+  <nav class="index" aria-label="${t(T.ui.contents)}"><ul>${order.map(c => `<li class="${T.chapters[c].soon ? 'soon' : ''}"><a href="#${c}" data-c="${c}">${t(T.chapters[c])}<small>${t(T.chapters[c].d)}</small></a></li>`).join('')}</ul><div class="peek" aria-hidden="true">${order.map((c, i) => `<div data-c="${c}" class="${i ? '' : 'on'}">${PEEK[c] || `<div class="void">${wave}</div>`}</div>`).join('')}</div></nav></div>`;
+const chapterView = c => { const C = T.chapters[c];
+  return `<article class="chapter"><header class="title"><h1><span>${t(T.chapters[c])}</span></h1><p class="crumb"><a href="#home">${t(T.ui.root)}</a> / ${t(T.chapters[c])}</p></header>${C.soon ? `<div class="lead empty">${C.p ? `<p>${t(C.p)}</p>` : ''}<p>${t(T.ui.empty)}</p></div>` : ''}${secsOf(c).map(s => { const d = T.sec[s]; return `<section class="sec" id="${s}"><h2>${t(d.t)}</h2>${d.p ? `<div class="${/worldview|purpose/.test(s) ? 'say' : 'lead'}">${t(d.p).map(p => `<p>${p}</p>`).join('')}</div>` : ''}${body[s] ? body[s]() : ''}</section>`; }).join('')}</article>`; };
+
+let cur = null, spy = [], lock = 0;
+const viewHTML = v => v === 'home' ? homeView() : chapterView(v);
+const secLinks = c => secsOf(c).map(s => `<li><a href="#${s}">${t(T.sec[s].t)}</a></li>`).join('');
+/* Both menus show every chapter all the time; the sections open underneath (or beside) the one you are in. */
+const tocHTML = () => `<ul class="tree">${order.map(c => `<li class="ch${T.chapters[c].soon ? ' soon' : ''}" data-c="${c}"><a href="#${c}">${t(T.chapters[c])}</a>${secsOf(c).length ? `<div class="sub"><ul><li class="mark" aria-hidden="true">${wave}</li>${secLinks(c)}</ul></div>` : ''}</li>`).join('')}</ul>`;
+const navHTML = () => `<div class="g home"><div class="row"><a href="#home">${t(T.ui.home)}</a></div></div>` + order.map(c => { const C = T.chapters[c], has = secsOf(c).length; return `<div class="g${C.soon ? ' soon' : ''}" data-c="${c}"><div class="row"><a href="#${c}" data-c="${c}">${t(C)}</a>${has ? `<button type="button" aria-expanded="false" aria-label="${t(C)}"></button>` : `<small>${t(T.ui.soon)}</small>`}</div><div class="sub"><div><p class="pt-t">${t(C)}</p>${has ? `<ul>${secLinks(c)}</ul>` : `<p class="pt-e">${t(T.ui.empty)}</p>`}</div></div></div>`; }).join('');
+function labels() {
+  document.documentElement.lang = lang;
+  $('#langname').textContent = t(T.ui.other);
+  $('#open').ariaLabel = t(T.ui.menu); $('#close').ariaLabel = t(T.ui.close); $('#src').textContent = t(T.ui.src);
+  const C = T.chapters[cur]; $('#where').textContent = C ? t(C) : ''; document.title = C ? `${t(C)} | ${t(T.ui.root)}` : t(T.ui.root);
+}
+// Side menu: pressing a chapter opens or closes that chapter only. Nothing else in the list moves by itself.
+const openCh = (l, o) => { if (!$('.sub', l)) return; l.classList.toggle('open', o); l.firstChild.setAttribute('aria-expanded', o); };
+function show(view) {
+  cur = view; const home = view === 'home';
+  document.body.className = document.body.className.replace(/\b(home|inner)\b/g, '').trim() + (home ? ' home' : ' inner');
+  $('main').innerHTML = viewHTML(view);
+  $$('.tree .ch').forEach(l => { const on = l.dataset.c === view; l.classList.toggle('on', on); if (on) openCh(l, true); on ? l.firstChild.setAttribute('aria-current', 'page') : l.firstChild.removeAttribute('aria-current'); });
+  $$('#nav .g').forEach(g => g.classList.toggle('on', g.dataset.c === view));
+  labels(); spy = $$('.sec'); wire(); mark();
+}
+/* Changing the text language rewrites words in place. Nothing is rebuilt, so menus, sliders,
+   open rows and the reading position stay exactly where they were. */
+function morph(a, b) {
+  if (a.nodeName.toLowerCase() === 'svg') return;
+  const A = [...a.childNodes], Z = [...b.childNodes];
+  if (A.length !== Z.length || A.some((n, i) => n.nodeName !== Z[i].nodeName)) return a.replaceChildren(...Z);
+  A.forEach((n, i) => { const m = Z[i];
+    if (n.nodeType === 3) { if (n.data !== m.data) n.data = m.data; }
+    else if (n.nodeType === 1) { for (const k of ['href', 'src', 'alt', 'aria-label']) { const v = m.getAttribute(k); if (v !== null && v !== n.getAttribute(k)) n.setAttribute(k, v); } morph(n, m); } });
+}
+const into = (el, html) => { const d = document.createElement('template'); d.innerHTML = html; morph(el, d.content); };
+function setLang(l) {
+  const hold = scrollY > 40 && $$('main .title,main .sec>*,.index li').find(e => e.getBoundingClientRect().bottom > 130), y = hold && hold.getBoundingClientRect().top;
+  lang = l; try { localStorage.setItem('nil-text', l); } catch {}
+  labels(); into($('#toc'), tocHTML()); into($('#nav'), navHTML()); into($('main'), viewHTML(cur));
+  if (hold && hold.isConnected) scrollBy({ top: hold.getBoundingClientRect().top - y, behavior: 'instant' });
+  mark();
+}
+function mark() {
+  document.body.classList.toggle('down', scrollY > 60);
+  if (!spy.length) return;
+  let i = 0; spy.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .42) i = k; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 40) i = spy.length - 1;
+  const sub = $('.tree .ch.on .sub'), as = $$('a', sub); if (!as[i] || as[i].classList.contains('on')) return;
+  as.forEach((a, k) => a.classList.toggle('on', k === i)); $('.mark', sub).style.setProperty('--i', i);
+}
+function route(first) {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home', isSec = h in T.sec, view = isSec ? h.split('-')[0] : (h in T.chapters ? h : 'home');
+  const fresh = view !== cur; if (fresh) show(view);
+  closeMenu();
+  if (isSec) { const go = b => document.getElementById(h)?.scrollIntoView({ behavior: b }); fresh ? (go('auto'), setTimeout(() => go('auto'), 350)) : go(matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'); }
+  else if (!first || fresh) scrollTo(0, 0);
+}
+
+/* ---------- behaviour ---------- */
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); e.target.classList.add('seen'); if (e.target.hasAttribute('data-cmp')) sweep(e.target); }), { threshold: .35 });
+const setX = (c, v) => { c.style.setProperty('--x', v + '%'); $('input', c).value = v; };
+function sweep(c) { // the construction wipes in once, then rests where half of it shows
+  if (still) return setX(c, 50);
+  const t0 = performance.now(), D = 2400; c._run = 1;
+  const f = n => { if (!c._run) return; const k = Math.min(1, (n - t0) / D), e = k < .62 ? (1 - (1 - k / .62) ** 3) * 100 : 100 - (1 - Math.cos(Math.PI * (k - .62) / .38)) / 2 * 50; setX(c, e.toFixed(2)); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function wire() {
+  $$('[data-cmp]').forEach(c => { setX(c, 0); seen.observe(c); const inp = $('input', c);
+    inp.addEventListener('input', () => { c._run = 0; c.style.setProperty('--x', inp.value + '%'); });
+    const mv = e => { const r = c.getBoundingClientRect(); c._run = 0; setX(c, Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1)); };
+    inp.addEventListener('pointerdown', e => { mv(e); const m = ev => mv(ev), u = () => { removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); }; addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u); }); });
+  $$('[data-see]').forEach(e => seen.observe(e));
+  $$('.index a').forEach(a => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => $$('.peek>div').forEach(p => p.classList.toggle('on', p.dataset.c === a.dataset.c)))));
+}
+const press = b => $$('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b));
+let toastT; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 1800); };
+const copy = async (s, el) => { try { await navigator.clipboard.writeText(s); if (el) { el.classList.add('did'); setTimeout(() => el.classList.remove('did'), 1400); } else toast(t(T.ui.copied)); } catch { toast(s.length < 40 ? s : t(T.ui.failed)); } };
+
+document.addEventListener('click', async e => {
+  const q = s => e.target.closest(s); let b;
+  if (b = q('.tree .ch.on>a[aria-expanded]')) { e.preventDefault(); return openCh(b.parentElement, !b.parentElement.classList.contains('open')); }
+  if ((b = q('a[href^="#"]')) && b.getAttribute('href') === location.hash) { e.preventDefault(); return route(); }
+  if (b = q('[data-copy]')) return copy(b.dataset.copy, b);
+  if (b = q('[data-copysvg]')) { const r = await fetch(b.dataset.copysvg).catch(() => 0); return r ? copy(await r.text()) : toast(t(T.ui.failed)); }
+  if (b = q('[data-w]')) { press(b); return $('.w', b.closest('[data-spec]')).style.fontWeight = b.dataset.w; }
+  if (b = q('.thumbs button')) { press(b); const i = $$('button', b.parentElement).indexOf(b); return $$('.view img', b.closest('[data-pt]')).forEach((m, k) => m.classList.toggle('on', k === i)); }
+  if (b = q('[data-logobg] button')) { press(b); const s = b.closest('section'), v = b.dataset.v; $$('.layer', s).forEach(l => l.classList.toggle('on', l.dataset.l === v)); const a = $('.colorstage>svg', s); a.outerHTML = lockup('fa', v === 'c' ? '#fff' : '#95c83d').replace('<svg ', `<svg style="color:${v === 'w' ? '#000' : '#fff'}" `); return; }
+  if (b = q('[data-inv] button')) { press(b); return $('.subs', b.closest('section')).className = 'subs ' + b.dataset.v; }
+  if (b = q('[data-pics] button')) { press(b); return $('.pics', b.closest('section')).className = 'pics ' + b.dataset.v; }
+  if (b = q('#nav .row button')) return openG(b.getAttribute('aria-expanded') === 'true' ? null : b.closest('.g'));
+  if (b = q('[data-save]')) return save([b.dataset.save]);
+  if (b = q('[data-zip]')) return save(ZIPS[b.dataset.zip](), b);
+});
+
+/* downloads: the page asks, the viewer confirms */
+let dl = null; document.body.classList.add('nodl');
+// On claude.ai the viewer confirms each save; on an ordinary web host the browser saves the file itself.
+const own = !window.claude && { save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } };
+Promise.resolve(own || window.claude.use?.('downloads')).then(d => { if (d) { dl = d; document.body.classList.remove('nodl'); } }).catch(() => {});
+const script = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); });
+// Word files live as artifact assets; everything else is a file of the page
+const BLOB = { 'nil-card-letterhead-a4.docx': 'aab4df5ba9283caca4c4235a114ac9f7', 'nil-card-letterhead-a5.docx': '12ad6772d2e89fea5be2b5b48619c35c', 'nil-business-letterhead-a4.docx': 'ad257b5bff4dfa2fcd8138581ef0f1e3', 'nil-business-letterhead-a5.docx': '88511cc3bf648b517820e55be526a5b7' };
+const grab = async p => { const id = !own && BLOB[p.split('/').pop()], r = await fetch(id ? '/_blob/' + id : p); if (!r.ok) throw Error(p); return r.blob(); };
+async function save(list, btn) {
+  if (!dl || lock) return; lock = 1; let label;
+  try {
+    if (list.length === 1) await dl.save({ filename: list[0].split('/').pop(), data: await grab(list[0]) });
+    else { if (!window.JSZip) await script(own ? 'js/jszip.min.js' : 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'); const z = new JSZip(); label = btn.textContent; let n = 0;
+      for (const f of list) { z.file(f.slice(3), await grab(f)); btn.textContent = `${++n} / ${list.length}`; }
+      btn.textContent = label; await dl.save({ filename: btn.dataset.zip === 'all' ? 'NIL-brand-assets.zip' : btn.dataset.zip === 'photo' ? 'NIL-photos.zip' : `NIL-font-${btn.dataset.zip}.zip`, data: await z.generateAsync({ type: 'blob' }) }); }
+  } catch (err) { if (!/declin|cancel|abort/i.test(err?.code + err?.message)) toast(t(T.ui.failed)); }
+  if (label) btn.textContent = label;
+  lock = 0;
+}
+
+/* menu */
+const menu = $('#menu'), wide = matchMedia('(min-width:901px)');
+const openG = g => $$('#nav .g').forEach(x => { const o = x === g; x.classList.toggle('open', o); $('button', x)?.setAttribute('aria-expanded', o); });
+const openMenu = () => { openG($(`#nav .g[data-c="${cur}"]`) || (wide.matches ? $('#nav .g[data-c]') : null)); menu.classList.add('open'); $('#close').focus(); if (!wide.matches) $('#nav .g.open')?.scrollIntoView({ block: 'center' }); };
+function closeMenu() { if (menu.classList.contains('open')) { menu.classList.remove('open'); $('#open').focus({ preventScroll: true }); } }
+$('#open').onclick = openMenu; $('#close').onclick = closeMenu; $('.veil').onclick = closeMenu;
+addEventListener('keydown', e => e.key === 'Escape' && closeMenu());
+let aim; const overRow = e => wide.matches && e.target.closest('.g[data-c] .row')?.parentElement;
+$('#nav').addEventListener('mouseover', e => { clearTimeout(aim); const g = overRow(e); if (g) aim = setTimeout(openG, 110, g); }); // short pause, so crossing other rows on the way to the sections is fine
+$('#nav').addEventListener('focusin', e => { const g = overRow(e); if (g) openG(g); });
+
+const soft = f => document.startViewTransition && !still ? document.startViewTransition(f) : f();
+$('#lang').onclick = () => soft(() => setLang(lang === 'fa' ? 'en' : 'fa'));
+// have both languages' fonts ready, so the first switch does not flash
+const warm = () => ['Yekan', 'Mark'].forEach(f => [400, 500, 600, 700, 800, 900].forEach(w => document.fonts.load(`${w} 16px ${f}`, f === 'Mark' ? 'A' : 'ب')));
+(window.requestIdleCallback || setTimeout)(warm);
+$('.head .logo').innerHTML = logo('fa');
+addEventListener('scroll', mark, { passive: true }); addEventListener('hashchange', () => route());
+$('#toc').innerHTML = tocHTML(); $$('.tree .ch').forEach(l => openCh(l, false));
+// one row height for good, small enough that the longest chapter fits when it is open
+$('#toc').style.setProperty('--n', order.length + .86 * Math.max(...order.map(c => secsOf(c).length))); $('#nav').innerHTML = navHTML(); route(true);
+}
