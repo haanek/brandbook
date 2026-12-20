@@ -28,8 +28,17 @@ chapters: {
   presentation:{fa:'ارائه',en:'Presentation',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   workplace:{fa:'محیط کار',en:'Workplace',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   product:{fa:'محصول',en:'Product',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
-  skills:{fa:'اسکیل‌ها',en:'Skills',soon:1,d:{fa:'به‌زودی',en:'Coming soon'},p:{fa:'اسکیل‌های مرتبط با برند نیل، برای کار با هوش مصنوعی.',en:'Skills for working on the NIL brand with AI.'}},
+  skills:{fa:'اسکیل‌ها',en:'Skills',d:{fa:'ChatGPT و Claude',en:'ChatGPT and Claude'}},
   download:{fa:'دانلود',en:'Download',d:{fa:'لوگو، فونت، اوراق اداری، پترن، پیکتوگرام، عکس',en:'Logo, fonts, stationery, patterns, pictograms, photos'}}
+},
+skillCore:{
+  about:{fa:'برای نوشتن متن، آماده‌کردن پیشنهاد همکاری یا بررسی یک طرح، از این اسکیل استفاده کنید. قواعد هویت بصری و اصول برند نیل را به کار می‌گیرد و برای رفع مغایرت‌ها راه‌حل پیشنهاد می‌دهد.',en:'Use this skill to draft copy, prepare a partnership proposal or review a design. It applies NIL’s brand principles and visual guidelines and suggests specific fixes.'},
+  download:{fa:'دانلود از گیت‌هاب (ZIP)',en:'Download from GitHub (ZIP)'},
+  access:{fa:'برای دانلود، با حسابی وارد گیت‌هاب شوید که به مخزن نیل دسترسی دارد.',en:'Sign in to GitHub with an account that has access to the private NIL repository.'},
+  install:{fa:'نصب در ChatGPT',en:'Install in ChatGPT'},
+  how:{fa:'اگر اسکیل‌ها در فضای کاری شما فعال‌اند، از مسیر زیر فایل ZIP را بارگذاری کنید.',en:'If skills are enabled in your workspace, upload the ZIP using this menu.'},
+  example:{fa:'نمونهٔ درخواست',en:'Example prompt'},
+  prompt:{fa:'این پیشنهاد همکاری را با اصول نیل بررسی کن. بگو چه منفعتی برای اعضای کامیونیتی دارد و کدام بخش‌های متن نیاز به بازنویسی دارند.',en:'Review this partnership proposal against NIL’s principles. What do community members gain, and which passages need rewriting?'}
 },
 photoRules: [
   [{fa:'سیاه‌وسفید',en:'Black and white'},{fa:'عکس و فیلم همیشه سیاه‌وسفید است. از تصویر رنگی استفاده نکنید.',en:'Photo and film are always black and white. Do not use color images.'}],
@@ -84,7 +93,10 @@ sec: {
   'stationery-card':{t:{fa:'کارت ویزیت',en:'Business card'},p:{fa:['چهار هویت نیل یک ساختار مشترک دارند: روی کارت سیاه با لوگوی سفید، پشت کارت سفید. گروه نیل سیاه‌وسفید است و روی پشت کارتش لوگوتایپ می‌آید؛ نیل کارت سبز، نیل اکسپرینس سرخ و نیل بیزنس آبی است و پشت کارت هر کدام نشان هم‌رنگ خودش می‌آید.'],en:['NIL’s four identities share one structure: a black front with a white logo and a white back. NIL Group is black and white and carries the logotype on the back. NIL Card is green, NIL Experience red and NIL Business blue, and each carries the sign in its own color.']}},
   'stationery-letterhead':{t:{fa:'سربرگ',en:'Letterhead'}},
   'stationery-envelope':{t:{fa:'پاکت',en:'Envelope'}},
-  // download
+  // skills
+  'skills-chatgpt':{t:{fa:'ChatGPT',en:'ChatGPT'}},
+  'skills-claude':{t:{fa:'Claude',en:'Claude'},p:{fa:['اسکیل‌های Claude به‌زودی اینجا قرار می‌گیرند.'],en:['Skills for Claude are coming soon.']}},
+// download
   'download-logo':{t:{fa:'لوگو',en:'Logo'}},
   'download-font':{t:{fa:'فونت',en:'Fonts'},p:{fa:['این فونت‌ها برای نیل خریداری شده‌اند. فقط برای کارهای نیل از آن‌ها استفاده کنید.'],en:['These fonts are licensed to NIL. Use them for NIL’s work only.']}},
   'download-stationery':{t:{fa:'اوراق اداری',en:'Stationery'},p:{fa:['فایل کارت ویزیت بدون مشخصات افراد است؛ نام و شماره را پیش از چاپ اضافه کنید.'],en:['Business card files come without personal details; add the name and number before printing.']}},

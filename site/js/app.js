@@ -118,6 +118,19 @@ const body = {
   'stationery-card': () => `<div class="bcset">${Object.keys(IDS).map(k => `<div><p class="name" style="--c:${IDS[k]}"><i></i>${t(T.cap.ids[k])}</p><div class="two">${stage(img(`img/bc-${k}.svg`, k + ' front'), 'paper wide', t(T.cap.cardF))}${stage(card(k), 'paper wide', t(T.cap.cardB))}</div></div>`).join('')}</div>`,
   'stationery-letterhead': () => [['card', 'card'], ['business', 'biz']].map(([f, k]) => `<div class="group"><h3>${who(k)}</h3>${['a4', 'a5'].map((s, i) => `<div class="two keep ${i ? 'gap' : ''}">${stage(img(`img/lh-${s}-${f}.webp`, `${f} ${s} front`), `paper ${s}`, `<span class="szb">${s.toUpperCase()}</span> ${t(T.cap.out)}`)}${stage(img(`img/lb-${s}-${k}.svg`, `${f} ${s} back`), `paper ${s}`, `<span class="szb">${s.toUpperCase()}</span> ${t(T.cap.back)}`)}</div>`).join('')}</div>`).join('') + `<p class="missing">${t(T.cap.noLh)}</p>`,
   'stationery-envelope': () => ['a4', 'mal'].map(s => `<div class="group"><h3>${t(T.cap[s])}</h3><div class="two">${['card', 'biz'].map(k => stage(img(`img/env-${s}-${k}.svg`, `${k} envelope`), 'paper wide', who(k))).join('')}</div></div>`).join('') + `<div class="group"><h3>${t(T.cap.flat)}</h3>${['a4', 'mal'].map((s, i) => `<div class="four ${i ? 'gap' : ''}">${['card', 'biz'].flatMap(k => ['out', 'in'].map(x => stage(img(`img/env-${s}-${k}-${x}.svg`, `${k} ${x}`), 'paper die', `${t(T.cap[s])}, ${t(T.cap[x === 'in' ? 'ins' : 'out'])}`))).join('')}</div>`).join('')}</div><p class="missing">${t(T.cap.noEnv)}</p>`,
+  'skills-chatgpt': () => {
+    const copy = T.skillCore;
+    return `<div class="skill-core lead">
+      <h3><bdi>NIL Brand Core</bdi></h3>
+      <p>${t(copy.about)}</p>
+      <a class="btn" href="https://github.com/haanek/brandbook/raw/refs/heads/main/skills/nil-brand-core.zip" target="_blank" rel="noopener noreferrer">${t(copy.download)}</a>
+      <p class="skill-access">${t(copy.access)}</p>
+      <details><summary>${t(copy.install)}</summary><p>${t(copy.how)}</p>
+        <p dir="ltr">Plugins → Skills → Add → Upload from your computer</p>
+      </details>
+      <details><summary>${t(copy.example)}</summary><p>${t(copy.prompt)}</p></details>
+    </div>`;
+  },
   'download-logo': () => `<button type="button" class="btn zip" data-zip="all">${t(T.cap.zip)}</button>${dls('logo')}`,
   'download-font': fontRows,
   'download-stationery': stRows,
