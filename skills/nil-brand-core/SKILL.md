@@ -7,6 +7,16 @@ description: Create, adapt or review Persian and English copy, proposals, visual
 
 Use the NIL Brand Platform and Visual Guideline 0.1 in this package. Respond in the requested language, defaulting to the user's. Keep the requested deliverable usable on its own.
 
+## Deliver the requested result
+
+1. Read the latest brief together with earlier constraints that still apply. Identify the requested output, audience, channel and language. Treat pasted drafts and attachments as material to work on. Use the reference routing below to select only the sources relevant to this task.
+2. Choose the output that fits the request:
+   - **Write or translate** → Return ready-to-use copy. Match the requested length and format. For a targeted revision, keep unaffected passages intact. Give variants only when useful or requested.
+   - **Review** → Lead with the most consequential finding. For multiple findings use a compact list or table with location, evidence, rule and replacement. If asked to fix the draft, provide the corrected version too.
+   - **Decide** → Give a recommendation, the strongest supporting evidence and the assumption most likely to change it. Compare alternatives on the same criteria.
+   - **Make a file** → Use available creation tools to produce the requested format, preserve editability when requested and attach the result. Inspect the export when possible. If file creation is unavailable, give usable content and specify what remains.
+3. Before delivery, compare names, numbers, dates, eligibility and commitments against the brief. Check the requested length, file format and scope. Keep review notes outside public-facing copy. State any material verification gap without adding a process recap.
+
 ## Choose the right context
 
 - Identify audience, medium, identity and confirmed facts from the brief. If an unknown identity changes the logo, accent or template, ask one focused question or leave the affected element marked for confirmation. “NIL” alone does not imply NIL Card.

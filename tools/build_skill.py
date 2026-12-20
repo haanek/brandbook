@@ -75,6 +75,13 @@ for folder, extension in [('dl/font', '*.ttf'), ('dl/font', '*.otf'), ('fonts', 
         index += f'- [{source.name}](../assets/fonts/{source.name})\n'
 (refs / 'assets.md').write_text(index, encoding='utf8')
 
+# Keep the brand instructions and examples identical in both entrypoints.
+entrypoint = (skill / 'SKILL.md').read_text(encoding='utf8')
+start = entrypoint.index('## Deliver the requested result')
+end = entrypoint.index('## Choose the right context', start)
+claude = (root / 'tools/skill-instructions/claude.md').read_text(encoding='utf8')
+claude_entry = entrypoint[:start] + claude.rstrip() + '\n\n' + entrypoint[end:]
+
 for suffix in ('', '-claude'):
     package = skill.parent / (skill.name + suffix + '.zip')
     with ZipFile(package, 'w') as archive:
@@ -84,4 +91,7 @@ for suffix in ('', '-claude'):
             if path.is_file() and path.suffix in ('.md', '.yaml', '.svg', '.otf', '.ttf', '.woff2'):
                 entry = ZipInfo(path.relative_to(skill.parent).as_posix())
                 entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)
+                data = path.read_bytes()
+                if suffix and path == skill / 'SKILL.md':
+                    data = claude_entry.encode('utf8')
+                archive.writestr(entry, data, compress_type=ZIP_DEFLATED)

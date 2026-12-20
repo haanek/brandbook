@@ -157,3 +157,5 @@ cd site && python3 -m http.server 8000     # سپس http://localhost:8000
 ## اسکیل NIL Brand Core
 
 منبع اسکیل در `skills/nil-brand-core/` است. پس از تغییر محتوا، فایل‌های گرافیکی یا دستورالعمل اسکیل، از ریشهٔ پروژه با Python 3 و Node.js دستور `python3 tools/build_skill.py` را اجرا کنید. فایل‌های مرجع دوزبانه، منابع و دو بستهٔ `skills/nil-brand-core.zip` و `skills/nil-brand-core-claude.zip` را با هم کامیت کنید. لینک سایت به شاخهٔ main در گیت‌هاب اشاره می‌کند. فونت‌های دسکتاپ و وب در بسته‌اند و فقط برای استفادهٔ داخلی نیل مجازند. نکات تکمیلی سند اصلی در `references/decisions.md` به‌صورت دستی نگهداری می‌شوند.
+
+دستورهای ChatGPT در بخش `Deliver the requested result` از `SKILL.md` قرار دارند. هنگام ساخت بستهٔ Claude فقط همین بخش با `tools/skill-instructions/claude.md` جایگزین می‌شود. فایل تنظیمات OpenAI در نسخهٔ Claude قرار نمی‌گیرد. قواعد، مثال‌ها و منابع برند را فقط در منبع مشترک تغییر دهید.
