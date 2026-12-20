@@ -1,0 +1,6 @@
+interface:
+  display_name: "NIL Brand Core"
+  short_description: "Create and review work against the NIL brandbook"
+  default_prompt: "Use $nil-brand-core to review this draft against the NIL brandbook and suggest edits."
+  brand_color: "#95C83D"
+  icon_large: "./assets/logo/nil-sign.svg"

@@ -1,0 +1,76 @@
+"""Run with Python 3 and Node.js after updating NIL brand content or artwork."""
+import json
+from pathlib import Path
+import subprocess
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+root = Path(__file__).resolve().parents[1]
+site = root / 'site'
+skill = root / 'skills/nil-brand-core'
+refs = skill / 'references'
+data = json.loads(subprocess.check_output([
+    'node', '-e', "global.window={};require('./site/js/content.js');console.log(JSON.stringify(window.T))"
+], cwd=root))
+
+
+def lines(obj):
+    if isinstance(obj, list):
+        return [s for item in obj for s in lines(item)]
+    if isinstance(obj, dict):
+        if 'fa' in obj and 'en' in obj:
+            return lines(obj['fa']) + lines(obj['en'])
+        return [s for item in obj.values() for s in lines(item)]
+    return [str(obj)]
+
+
+def section(key, obj):
+    return '## ' + key + '\n\n' + '\n\n'.join(lines(obj)) + '\n\n'
+
+
+platform = '# NIL Brand Platform\n\n'
+for key, value in data['sec'].items():
+    if key.startswith('brand-'):
+        field = {'personality': 'arch', 'story': 'why'}.get(key[6:], key[6:])
+        platform += section(key, [value, data['brand'].get(field, [])])
+(refs / 'platform.md').write_text(platform, encoding='utf8')
+
+visual = '# NIL Visual Guideline 0.1 · Brandbook\n\n'
+extra = {
+    'logo-space': [data['cap']['space' + str(i)] for i in range(1, 4)],
+    'logo-crimes': data['crimes'],
+    'color-usage': '90% black / 10% green · ۹۰٪ سیاه و ۱۰٪ سبز',
+    'typography-farsi': 'یکان‌بخ / YekanBakh',
+    'typography-english': 'Mark Pro',
+    'pattern-gradient': 'A1–A7', 'pattern-linear': 'B1–B3',
+    'photography-rules': data['photoRules'],
+    'photography-samples': data['cap']['ph'],
+    'subbrand-business': '#54BFED', 'subbrand-experience': '#FF6E6E',
+    'stationery-letterhead': data['cap']['noLh'],
+    'stationery-envelope': data['cap']['noEnv'],
+    'color-palette': [' / '.join(lines(c['n'])) + ' · ' + c['h'] + ' · RGB ' + c['r']
+                      + (' · CMYK ' + c['c'] if 'c' in c else '') for c in data['colors']]
+}
+for key, value in data['sec'].items():
+    if key.split('-')[0] in ('brand', 'skills', 'download'):
+        continue
+    visual += section(key, [value, extra.get(key, [])])
+visual += section('Font license', data['sec']['download-font'])
+(refs / 'visual.md').write_text(visual, encoding='utf8')
+
+art = [p for group in ('logo', 'pattern', 'pictogram')
+       for p in (site / 'dl' / group).glob('*.svg')]
+art += list((site / 'img').glob('clear-*.svg'))
+index = '# NIL artwork\n\nUse original SVGs. Files in img are measurement references only. Fonts, stationery and photos remain in the private brandbook.\n\n'
+for source in sorted(art):
+    target = skill / 'assets' / source.parent.name / source.name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(source.read_bytes())
+    index += f'- [{source.stem}](../{target.relative_to(skill)})\n'
+(refs / 'assets.md').write_text(index, encoding='utf8')
+
+with ZipFile(skill.with_suffix('.zip'), 'w') as archive:
+    for path in sorted(skill.rglob('*')):
+        if path.is_file() and path.suffix in ('.md', '.yaml', '.svg'):
+            entry = ZipInfo(path.relative_to(skill.parent).as_posix())
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)
