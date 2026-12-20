@@ -266,9 +266,8 @@ details li::before{content:"";position:absolute;top:.82em;inset-inline-start:0;w
 /* ---------- icons ---------- */
 .pics{display:grid;grid-template-columns:repeat(4,1fr);border-inline-start:1px solid var(--line);border-top:1px solid var(--line);transition:background .5s,color .5s,border-color .5s}
 .pics>div{aspect-ratio:1;position:relative;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center}
-.pics svg{width:46%;height:auto;position:absolute;transition:opacity .45s}
-.pics .gr{opacity:0}.pics>div:hover .gr,.pics.grid .gr{opacity:1}.pics>div:hover .pc,.pics.grid .pc{opacity:0}
-.pics.inv{background:#000;color:#fff;border-color:#222}.pics.inv>div{border-color:#222}.pics.inv .gr{background:#fff}
+.pics svg{width:46%;height:auto;position:absolute}
+.pics.inv{background:#000;color:#fff;border-color:#222}.pics.inv>div{border-color:#222}
 .icons .stage svg{width:38%;height:auto}
 
 /* ---------- photography ---------- */

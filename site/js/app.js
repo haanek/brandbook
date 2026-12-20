@@ -109,7 +109,7 @@ const body = {
   'pattern-gradient': () => { const a = [1, 2, 3, 4, 5, 6, 7], on = 6; return `<div class="pt" data-pt><div class="view">${a.map(i => `<img src="dl/pattern/nil-pattern-A${i}.svg" alt="Pattern A${i}" class="${i === on ? 'on' : ''}">`).join('')}</div><div class="thumbs">${a.map(i => `<button type="button" aria-label="Pattern A${i}" aria-pressed="${i === on}">${img(`dl/pattern/nil-pattern-A${i}.svg`)}</button>`).join('')}</div></div>`; },
   'pattern-linear': () => `<div class="lin">${stage(img('dl/pattern/nil-pattern-B1.svg', 'Pattern B1'), 'r')}<div class="two gap">${stage(img('dl/pattern/nil-pattern-B2.svg', 'Pattern B2'), 'r dark')}${stage(img('dl/pattern/nil-pattern-B3.svg', 'Pattern B3'), 'r dark')}</div></div>`,
   'icon-base': () => `<div class="two">${stage(img('img/icon-grid.webp', '24px grid'), 'sq')}${stage(img('img/icon-elements.webp', 'base elements'), 'sq').replace('<img', '<img style="object-fit:contain;padding:8%"')}</div>`.replace('<img src="img/icon-grid', '<img style="object-fit:contain;padding:8%" src="img/icon-grid'),
-  'icon-pictograms': () => `<div class="pics">${V.pic.map((p, i) => `<div><svg class="pc" viewBox="${p.vb}" fill="currentColor">${p.s}</svg><svg class="gr" viewBox="${V.grid[i].vb}">${V.grid[i].s}</svg></div>`).join('')}</div>${toggle('pics', [['', t(T.ui.white)], ['inv', t(T.ui.black)], ['grid', t(T.ui.showgrid)]])}`,
+  'icon-pictograms': () => `<div class="pics">${V.pic.map(p => `<div><svg viewBox="${p.vb}" fill="currentColor">${p.s}</svg></div>`).join('')}</div>${toggle('pics', [['', t(T.ui.white)], ['inv', t(T.ui.black)]])}`,
   'icon-icons': () => `<div class="three icons">${V.ico.map(p => stage(`<svg viewBox="${p.vb}" fill="currentColor">${p.s}</svg>`, 'sq')).join('')}</div>`,
   'photography-rules': () => `<ol class="rules">${T.photoRules.map(([a, b], i) => `<li><i>${(i + 1).toLocaleString(lang === 'fa' ? 'fa' : 'en')}</i><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>`,
   'photography-samples': () => `<div class="four">${PHOTOS.map(photo).join('')}</div>`,
@@ -146,13 +146,13 @@ function labels() {
   $('#open').ariaLabel = t(T.ui.menu); $('#close').ariaLabel = t(T.ui.close); $('#src').textContent = t(T.ui.src);
   const C = T.chapters[cur]; $('#where').textContent = C ? t(C) : ''; document.title = C ? `${t(C)} | ${t(T.ui.root)}` : t(T.ui.root);
 }
-// Side menu: pressing a chapter opens or closes that chapter only. Nothing else in the list moves by itself.
+// Side menu: only the current chapter can be expanded.
 const openCh = (l, o) => { if (!$('.sub', l)) return; l.classList.toggle('open', o); l.firstChild.setAttribute('aria-expanded', o); };
 function show(view) {
   cur = view; const home = view === 'home';
   document.body.className = document.body.className.replace(/\b(home|inner)\b/g, '').trim() + (home ? ' home' : ' inner');
   $('main').innerHTML = viewHTML(view);
-  $$('.tree .ch').forEach(l => { const on = l.dataset.c === view; l.classList.toggle('on', on); if (on) openCh(l, true); on ? l.firstChild.setAttribute('aria-current', 'page') : l.firstChild.removeAttribute('aria-current'); });
+  $$('.tree .ch').forEach(l => { const on = l.dataset.c === view; l.classList.toggle('on', on); openCh(l, on); on ? l.firstChild.setAttribute('aria-current', 'page') : l.firstChild.removeAttribute('aria-current'); });
   $$('#nav .g').forEach(g => g.classList.toggle('on', g.dataset.c === view));
   labels(); spy = $$('.sec'); wire(); mark();
 }

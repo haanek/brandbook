@@ -7,7 +7,7 @@ ui: {
   src:{fa:'بر پایهٔ گایدلاین بصری نیل، نسخهٔ ۰٫۱ و سند پلتفرم برند',en:'Based on NIL Visual Guideline 0.1 and the Brand Platform'},
   copied:{fa:'کپی شد',en:'Copied'}, white:{fa:'روشن',en:'Light'}, black:{fa:'تیره',en:'Dark'}, colorful:{fa:'زمینهٔ رنگی',en:'Colorful'},
   drag:{fa:'برای دیدن خطوط ساخت بکشید',en:'Drag to see the construction lines'},
-  action:{fa:'در عمل',en:'In practice'}, showgrid:{fa:'نمایش گرید',en:'Show grid'}, failed:{fa:'ذخیره نشد. دوباره امتحان کنید.',en:'Not saved. Try again.'}
+  action:{fa:'در عمل',en:'In practice'}, failed:{fa:'ذخیره نشد. دوباره امتحان کنید.',en:'Not saved. Try again.'}
 },
 home:{ title:{fa:'برندبوک<br>نیل',en:'NIL<br>Brandbook'}, p:{fa:'مرجع هویت نیل: پلتفرم برند، لوگو، رنگ، تایپوگرافی، پترن، پیکتوگرام، عکاسی و اوراق اداری.',en:'The reference for NIL’s identity: brand platform, logo, color, typography, pattern, pictograms, photography and stationery.'} },
 // Order here is the order everywhere: menu and contents. soon:1 marks a chapter with no content yet.
