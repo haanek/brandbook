@@ -4,3 +4,4 @@ __pycache__/
 shots/
 *.zip
 !/skills/nil-brand-core.zip
+!/skills/nil-brand-core-claude.zip

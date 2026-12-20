@@ -75,9 +75,13 @@ for folder, extension in [('dl/font', '*.ttf'), ('dl/font', '*.otf'), ('fonts', 
         index += f'- [{source.name}](../assets/fonts/{source.name})\n'
 (refs / 'assets.md').write_text(index, encoding='utf8')
 
-with ZipFile(skill.with_suffix('.zip'), 'w') as archive:
-    for path in sorted(skill.rglob('*')):
-        if path.is_file() and path.suffix in ('.md', '.yaml', '.svg', '.otf', '.ttf', '.woff2'):
-            entry = ZipInfo(path.relative_to(skill.parent).as_posix())
-            entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)
+for suffix in ('', '-claude'):
+    package = skill.parent / (skill.name + suffix + '.zip')
+    with ZipFile(package, 'w') as archive:
+        for path in sorted(skill.rglob('*')):
+            if suffix and path.parent.name == 'agents':
+                continue  # OpenAI interface metadata
+            if path.is_file() and path.suffix in ('.md', '.yaml', '.svg', '.otf', '.ttf', '.woff2'):
+                entry = ZipInfo(path.relative_to(skill.parent).as_posix())
+                entry.external_attr = 0o100644 << 16
+                archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)
