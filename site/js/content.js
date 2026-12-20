@@ -34,7 +34,7 @@ chapters: {
 skillCore:{
   about:{fa:'برای نوشتن متن، آماده‌کردن پیشنهاد همکاری یا بررسی یک طرح، از این اسکیل استفاده کنید. قواعد هویت بصری و اصول برند نیل را به کار می‌گیرد و برای رفع مغایرت‌ها راه‌حل پیشنهاد می‌دهد.',en:'Use this skill to draft copy, prepare a partnership proposal or review a design. It applies NIL’s brand principles and visual guidelines and suggests specific fixes.'},
   download:{fa:'دانلود از گیت‌هاب (ZIP)',en:'Download from GitHub (ZIP)'},
-  access:{fa:'برای دانلود، با حسابی وارد گیت‌هاب شوید که به مخزن نیل دسترسی دارد.',en:'Sign in to GitHub with an account that has access to the private NIL repository.'},
+  access:{fa:'این بسته شامل فونت‌های نیل و ویژهٔ استفادهٔ داخلی است. برای دانلود، با حسابی وارد گیت‌هاب شوید که به مخزن نیل دسترسی دارد.',en:'This package includes licensed NIL fonts for internal use only. Sign in to GitHub with an account that has access to the private NIL repository.'},
   install:{fa:'نصب در ChatGPT',en:'Install in ChatGPT'},
   how:{fa:'اگر اسکیل‌ها در فضای کاری شما فعال‌اند، از مسیر زیر فایل ZIP را بارگذاری کنید.',en:'If skills are enabled in your workspace, upload the ZIP using this menu.'},
   example:{fa:'نمونهٔ درخواست',en:'Example prompt'},

@@ -60,17 +60,24 @@ visual += section('Font license', data['sec']['download-font'])
 art = [p for group in ('logo', 'pattern', 'pictogram')
        for p in (site / 'dl' / group).glob('*.svg')]
 art += list((site / 'img').glob('clear-*.svg'))
-index = '# NIL artwork\n\nUse original SVGs. Files in img are measurement references only. Fonts, stationery and photos remain in the private brandbook.\n\n'
+index = '# NIL artwork\n\nUse original SVGs. Files in img are measurement references only. Stationery and photos remain in the private brandbook.\n\n'
 for source in sorted(art):
     target = skill / 'assets' / source.parent.name / source.name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(source.read_bytes())
     index += f'- [{source.stem}](../{target.relative_to(skill)})\n'
+index += '\n## Fonts · فقط برای کارهای داخلی نیل\n\nDesktop: TTF and OTF. Web: WOFF2. Peyda is for business cards only.\n\n'
+for folder, extension in [('dl/font', '*.ttf'), ('dl/font', '*.otf'), ('fonts', '*.woff2')]:
+    for source in sorted((site / folder).glob(extension)):
+        target = skill / 'assets/fonts' / source.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
+        index += f'- [{source.name}](../assets/fonts/{source.name})\n'
 (refs / 'assets.md').write_text(index, encoding='utf8')
 
 with ZipFile(skill.with_suffix('.zip'), 'w') as archive:
     for path in sorted(skill.rglob('*')):
-        if path.is_file() and path.suffix in ('.md', '.yaml', '.svg'):
+        if path.is_file() and path.suffix in ('.md', '.yaml', '.svg', '.otf', '.ttf', '.woff2'):
             entry = ZipInfo(path.relative_to(skill.parent).as_posix())
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)
