@@ -135,6 +135,13 @@ function skillTable() {
   const copy = T.skills, platforms = ['ChatGPT', 'Claude'];
   const base = 'https://github.com/haanek/brandbook/raw/refs/heads/main/skills/';
   return `<div class="skill-list">
+    <aside class="install-guide" aria-labelledby="install-title">
+      <div><h2 id="install-title">${t(copy.guide)}</h2><p>${t(copy.installHint)}</p></div>
+      <dl dir="ltr">
+        <dt>ChatGPT</dt><dd>Plugins → Skills → Add → Upload from your computer</dd>
+        <dt>Claude</dt><dd>Plugins → Add → Upload plugin</dd>
+      </dl>
+    </aside>
     <table aria-label="${t(T.chapters.skills)}">
       <thead><tr><th scope="col">${t(copy.name)}</th><th scope="col">${t(copy.description)}</th>
         ${platforms.map(platform => `<th scope="col">${platform}</th>`).join('')}</tr></thead>
@@ -146,11 +153,6 @@ function skillTable() {
         </a></td>`).join('')}
       </tr>`).join('')}</tbody>
     </table>
-    <p>${t(copy.access)}</p>
-    <details><summary>${t(copy.guide)}</summary>
-      <p dir="ltr"><b>ChatGPT</b> · Plugins → Skills → Add → Upload from your computer</p>
-      <p dir="ltr"><b>Claude</b> · Plugins → Add → Upload plugin</p>
-    </details>
   </div>`;
 }
 const chapterView = c => { const C = T.chapters[c];

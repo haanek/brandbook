@@ -35,7 +35,7 @@ skills:{
   name:{fa:'نام اسکیل',en:'Skill'},
   description:{fa:'کاربرد',en:'Description'},
   download:{fa:'دانلود',en:'Download'},
-  access:{fa:'فایل‌های ZIP شامل فونت‌های نیل و ویژهٔ استفادهٔ داخلی‌اند. برای دانلود، با حسابی وارد گیت‌هاب شوید که به مخزن نیل دسترسی دارد.',en:'ZIP files include NIL fonts for internal use only. Downloads require access to NIL’s private GitHub repository.'},
+  installHint:{fa:'فایل ZIP را از ستون ابزار موردنظرتان دانلود کنید و بدون باز کردن، از مسیر زیر بارگذاری کنید.',en:'Download the ZIP for your tool, then upload it without unzipping it.'},
   guide:{fa:'راهنمای نصب',en:'Installation guide'},
   rows:[{
     name:'NIL Brand Core',
