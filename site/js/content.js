@@ -41,6 +41,10 @@ skills:{
     name:'NIL Brand Core',
     description:{fa:'متن و پیشنهاد همکاری را بر اساس اصول نیل بنویسید یا طرح‌ها را از نظر هماهنگی با هویت بصری برند بررسی کنید.',en:'Draft copy and partnership proposals in line with NIL’s principles, or check designs against its visual identity.'},
     ChatGPT:'nil-brand-core.zip', Claude:'nil-brand-core-claude.zip'
+  },{
+    name:'NIL Brand Review',
+    description:{fa:'قبل از انتشار، متن، طرح یا ارائه را بررسی کنید. برای هر ایراد، محل، قاعدهٔ مرتبط و راه اصلاح را ببینید.',en:'Check copy, designs or slides before publication. See where each issue occurs, which rule applies and how to fix it.'},
+    ChatGPT:'nil-brand-review.zip', Claude:'nil-brand-review-claude.zip'
   }]
 },
 photoRules: [

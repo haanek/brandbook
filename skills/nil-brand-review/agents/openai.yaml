@@ -1,0 +1,4 @@
+interface:
+  display_name: "NIL Brand Review"
+  short_description: "Check NIL materials and prioritize evidence-based fixes"
+  default_prompt: "Use $nil-brand-review to check this draft against NIL guidelines and prioritize corrections."

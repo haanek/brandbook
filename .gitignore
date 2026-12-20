@@ -5,3 +5,5 @@ shots/
 *.zip
 !/skills/nil-brand-core.zip
 !/skills/nil-brand-core-claude.zip
+!/skills/nil-brand-review.zip
+!/skills/nil-brand-review-claude.zip
