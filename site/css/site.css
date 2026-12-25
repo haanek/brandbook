@@ -389,3 +389,65 @@ details li::before{content:"";position:absolute;top:.82em;inset-inline-start:0;w
   .cmp.stage.r{aspect-ratio:4/3}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Element · a five-part essay */
+.line-peek{width:72%;height:65%;border-block:1px solid #fff;display:flex;justify-content:center;align-items:center}
+.line-peek::before,.line-peek::after{content:"";width:36%;height:75%;border:1px solid white;border-radius:50%;margin:0 -4%;transform:skewY(18deg)}
+.line-peek::after{border-color:var(--green);transform:skewY(-18deg)}
+.chapter:has(.essay){container-type:inline-size}
+.essay{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:6%;align-items:start;padding-top:22px;border-top:1px solid #111}
+:root[lang=en] .essay{direction:ltr}
+.essay>*{grid-column:2}
+.essay .folio{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;line-height:1;margin-bottom:26px}
+.folio::before{content:"";width:34px;height:3px;background:var(--green)}
+.essay h2{grid-column:1;font-size:clamp(29px,3.8cqw,53px);text-wrap:balance;margin:0}
+.essay .lead,.essay .afterword{max-width:660px;margin:0;text-wrap:pretty;font-size:clamp(17px,1.8cqw,21px);line-height:1.93}
+.essay .lead p+p{margin-top:1em}
+.essay .afterword{margin-top:28px}
+.essay .cap{font-size:13px;color:var(--g60)}
+.essay :is(.rules,.defs,.parallel,.use-board){grid-column:1/-1;margin-top:42px}
+.essay .rules{margin-top:0;grid-column:2}
+.essay .rules li{grid-template-columns:26px 1fr;gap:8px 10px;padding-block:22px}
+.essay .rules li:first-child{padding-top:0;border-top:0}
+.essay .rules li p{grid-column:2;line-height:1.9;font-size:clamp(17px,1.65cqw,20px)}
+.essay .defs>div{grid-template-columns:30% 1fr;gap:6%}
+.essay .defs dt{font-size:21px}
+.parallel>div{display:grid;grid-template-columns:1fr 1fr;position:relative;column-gap:9%;border-bottom:1px solid var(--g15);padding:24px 0}
+.parallel>div::after{content:"";position:absolute;inset:0 auto 0 50%;background:var(--g15);width:1px}
+.parallel h3{grid-column:1/-1;justify-self:center;z-index:1;background:white;padding:0 18px;font-size:19px;margin-bottom:15px;text-align:center}
+.parallel .column-labels{padding:10px 0;color:var(--forest);border-bottom-color:var(--green)}
+.parallel p{line-height:1.9}
+.board-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:14px;color:var(--g60);margin-bottom:14px}
+.board-tools button{color:#111;text-decoration:underline;text-underline-offset:5px;white-space:nowrap;min-height:42px}
+.essay .use-board{margin-top:20px}
+.paper-field{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:28px 3%;padding:20px 2% 32px;background:white}
+.paper{position:relative;cursor:grab;user-select:none;background:white;color:black;padding:0 16px 16px;border:1px solid var(--g15);border-bottom-left-radius:18px;rotate:var(--tilt);margin-top:var(--offset);font-size:15px;line-height:1.75}
+.paper:nth-child(1){--tilt:2deg;--offset:5px}
+.paper:nth-child(2){--tilt:-2deg;--offset:26px}
+.paper:nth-child(3){--tilt:1deg;--offset:-8px}
+.paper:nth-child(4){--tilt:-2deg;--offset:-10px}
+.paper:nth-child(5){--tilt:2deg;--offset:10px}
+.paper:nth-child(6){--tilt:-2deg;--offset:-6px}
+.paper-grip{touch-action:none;display:flex;justify-content:space-between;align-items:center;color:var(--g60);font-size:13px;min-height:38px}
+.paper-grip i{width:22px;height:11px;background:radial-gradient(currentColor 1.3px,transparent 1.5px) 0 0/5.5px 5.5px}
+.paper h3{margin:0 0 5px;font-size:18px}
+.paper.moving{cursor:grabbing;box-shadow:0 13px 22px #0002;border-color:var(--green)}
+@container (max-width:940px){
+  .paper-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 4%}
+}
+@container (max-width:690px){
+  .essay{display:block;padding-top:18px}
+  .essay .folio{margin-bottom:14px}
+  .essay h2{margin-bottom:22px}
+  .essay .rules li:first-child{padding-top:16px;border-top:1px solid var(--g15)}
+  .essay .defs>div{grid-template-columns:1fr;gap:6px}
+  .parallel>div{display:block}
+  .parallel .column-labels,.parallel>div::after{display:none}
+  .parallel h3{text-align:start;padding:0;justify-self:start}
+  .parallel p+p{border-inline-start:2px solid var(--green);padding-inline-start:14px;margin-top:12px}
+}
+@container (max-width:510px){
+  .paper-field{grid-template-columns:1fr;padding:14px 3%;gap:18px}
+  .paper-field .paper{margin-top:0;rotate:2deg}
+  .paper-field .paper:nth-child(even){rotate:-2deg}
+}

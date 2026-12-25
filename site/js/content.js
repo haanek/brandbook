@@ -14,19 +14,15 @@ home:{ title:{fa:'برندبوک<br>نیل',en:'NIL<br>Brandbook'}, p:{fa:'مر�
 chapters: {
   brand:{fa:'پلتفرم برند',en:'Brand platform',d:{fa:'جهان‌بینی، هدف، ارزش‌ها و شخصیت',en:'Worldview, purpose, values, personality'}},
   verbal:{fa:'هویت کلامی',en:'Verbal identity',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
+  element:{fa:'المان',en:'Element',d:{fa:'از ارزش باهم‌بودن تا آینه',en:'From togetherness to the mirror'}},
   logo:{fa:'لوگو',en:'Logo',d:{fa:'نشان، لوگوتایپ، حریم و کاربرد نادرست',en:'Sign, logotypes, clear space, misuse'}},
   color:{fa:'رنگ',en:'Color',d:{fa:'پالت و نسبت استفاده',en:'Palette and proportion'}},
   typography:{fa:'تایپوگرافی',en:'Typography',d:{fa:'یکان‌بخ، مارک پرو و پیدا',en:'YekanBakh, Mark Pro and Peyda'}},
-  composition:{fa:'سیستم ترکیب‌بندی',en:'Composition system',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   pattern:{fa:'پترن',en:'Pattern',d:{fa:'گرادیانی و خطی',en:'Gradient and linear'}},
-  element:{fa:'المان',en:'Elements',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   icon:{fa:'پیکتوگرام و آیکن',en:'Pictogram & icon',d:{fa:'گرید، عناصر پایه و مجموعه',en:'Grid, base elements, the set'}},
-  illustration:{fa:'تصویرسازی',en:'Illustration',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   photography:{fa:'عکاسی',en:'Photography',d:{fa:'سیاه‌وسفید، در حرکت، شاد',en:'Black and white, in motion, happy'}},
   subbrand:{fa:'ساب‌برندها',en:'Sub-brands',d:{fa:'بیزنس و اکسپرینس',en:'Business and Experience'}},
   stationery:{fa:'اوراق اداری',en:'Stationery',d:{fa:'کارت ویزیت، سربرگ و پاکت',en:'Business card, letterhead, envelope'}},
-  presentation:{fa:'ارائه',en:'Presentation',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
-  workplace:{fa:'محیط کار',en:'Workplace',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   product:{fa:'محصول',en:'Product',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
   skills:{fa:'اسکیل‌ها',en:'Skills',d:{fa:'ChatGPT و Claude',en:'ChatGPT and Claude'}},
   download:{fa:'دانلود',en:'Download',d:{fa:'لوگو، فونت، اوراق اداری، پترن، پیکتوگرام، عکس',en:'Logo, fonts, stationery, patterns, pictograms, photos'}}
@@ -46,6 +42,36 @@ skills:{
     description:{fa:'قبل از انتشار، متن، طرح یا ارائه را بررسی کنید. برای هر ایراد، محل، قاعدهٔ مرتبط و راه اصلاح را ببینید.',en:'Check copy, designs or slides before publication. See where each issue occurs, which rule applies and how to fix it.'},
     ChatGPT:'nil-brand-review.zip', Claude:'nil-brand-review-claude.zip'
   }]
+},
+mirror:{
+  move:{fa:'کارت‌ها را از نوار بالایی بگیرید و جابه‌جا کنید.',en:'Drag the top of a card to move it.'},
+  reset:{fa:'چیدمان اولیه',en:'Reset layout'},
+  surface:{fa:'در آینه',en:'In the mirror'},
+  nil:{fa:'در نیل',en:'At NIL'},
+  people:{fa:'در آینهٔ نیل، آنچه اهمیت دارد جهان آدم‌ها و نسبتشان با یکدیگر است. زیبایی و تجمل موضوع این انتخاب نیست.',en:'The focus of NIL’s mirror is people and the relationships between them. Its meaning lies beyond beauty and luxury.'},
+  parallels:[
+    [{"fa": "سرچشمه", "en": "Source"}, {"fa": "آینه نوری از خودش ندارد. نوری را به چشم ما برمی‌گرداند که از جهان روبه‌رویش آمده است.", "en": "A mirror returns light from the world facing it. It produces no light of its own."}, {"fa": "اعتماد را آدم‌ها پیش از نیل میان خودشان ساخته‌اند. نیل کمک می‌کند حاصل همین اعتماد به خودشان برگردد.", "en": "People built trust among themselves before NIL arrived. NIL helps the benefits of that trust return to them."}],
+    [{"fa": "حفظ تناسب", "en": "Keeping proportions"}, {"fa": "آینهٔ تخت برای همه یک اندازه و یک شکل در نظر نمی‌گیرد. تصویر هرکس را با اندازه و تناسب‌های خودش بازمی‌تاباند.", "en": "When people stand side by side in front of a plane mirror, each person’s reflection retains their own size and proportions."}, {"fa": "خدمات هر جمع را به اندازه و متناسب با نیاز همان جمع شکل می‌دهیم. قرار نیست همه در یک قالب جا بگیرند.", "en": "We shape each service to fit the needs and scale of its community. Each group can keep its own character."}],
+    [{"fa": "زیرساخت بازتاب‌دهنده", "en": "A shared reflective surface"}, {"fa": "سطح آینه برای همه یکی‌ست، اما هرکس از جایی که ایستاده، بخش متفاوتی از جهان روبه‌روی آینه را در آن می‌بیند.", "en": "The same mirror serves everyone, yet each person sees a different part of the world in front of it depending on where they stand."}, {"fa": "زیرساخت نیل یکی است. آنچه به آدم‌ها برمی‌گردد برای یک جمع می‌تواند دسترسی زودتر به یک رویداد باشد و برای جمعی دیگر شرایط بهتر خرید.", "en": "The same NIL infrastructure can give one community early access to an event and another better purchasing terms."}],
+    [{"fa": "از «من» تا «ما»", "en": "From “me” to “us”"}, {"fa": "در آینه هم می‌توانیم خودمان را ببینیم و هم جمعی را که کنارشان ایستاده‌ایم.", "en": "In the mirror, we can see both ourselves and the people standing beside us."}, {"fa": "نیل هم همین فرصت را به ما می‌دهد که خودمان را در کنار جمعی ببینیم که به آن تعلق داریم.", "en": "NIL gives us that same opportunity to see ourselves alongside the people we belong with."}]
+  ],
+  facets:[[{"fa": "معنایی", "en": "Meaning"}, {"fa": "آینه از نقشی می‌آید که نیل در بازگرداندن ارزش جمع به خود آن جمع دارد.", "en": "The mirror carries NIL’s role in returning collective value to its source."}], [{"fa": "بصری", "en": "Visual"}, {"fa": "نور، محیط، حرکت و حضور آدم‌ها از یک سطح واحد، تصویرهای متفاوت می‌سازند.", "en": "Light, surroundings, movement and people give one surface many different images."}], [{"fa": "تجربی", "en": "Experience"}, {"fa": "آدم‌ها با حرکتشان بخشی از اثری می‌شوند که می‌بینند.", "en": "People become part of what they see as they move."}], [{"fa": "ارتباطی", "en": "Connection"}, {"fa": "خانه، فروشگاه و شهر از قبل آینه دارند. می‌توانیم در همین فضاهای آشنا حضور پیدا کنیم.", "en": "Homes, shops and streets already have mirrors. NIL can meet people in these familiar places."}], [{"fa": "توسعه", "en": "Adaptability"}, {"fa": "بازتاب می‌تواند از سطح آینه به متریال، سازه، حرکت و روایت راه پیدا کند.", "en": "Reflection can extend into materials, structures, motion and storytelling."}]],
+  uses:[
+    [{"fa": "کارت و اشیای روزمره", "en": "Cards and objects"}, {"fa": "برای سطح آینه‌ای کارت، دوام، امکان فنی و ضوابط صادرکننده را بسنجید.", "en": "Check durability, feasibility and issuer requirements for a reflective card."}],
+    [{"fa": "مرچنت‌ها", "en": "Merchants"}, {"fa": "روی آینهٔ فروشگاه یا باشگاه، مزیت واقعی اعضا را با لیبل نیل معرفی کنید.", "en": "Use a NIL label on a shop or gym mirror to show a real member benefit."}],
+    [{"fa": "رویدادها", "en": "Events"}, {"fa": "حرکت جمع، قاب آینه‌ها را کامل کند. ثبت و اشتراک عکس اختیاری باشد.", "en": "Let people complete the scene as they move. Keep photos and sharing optional."}],
+    [{"fa": "عکس و فیلم", "en": "Photography and film"}, {"fa": "در بازتاب ویترین، لحظه‌ای را دنبال کنید که میان آدم‌ها می‌گذرد.", "en": "Follow a shared moment in the reflection of a shop window."}],
+    [{"fa": "گرافیک و حرکت", "en": "Graphics and motion"}, {"fa": "با تقارن حروف، تغییر زاویهٔ نور یا فویل آینه‌ای، بازتاب را وارد طرح کنید.", "en": "Explore reflection through symmetrical type, shifting light or mirror foil."}],
+    [{"fa": "محصول", "en": "Product"}, {"fa": "نشان دهید عضویت در هر جمع چه برگشت پول یا دسترسی‌هایی برای فرد داشته است.", "en": "Show the cashback or access someone gained through each community."}]
+  ],
+  rules:[
+    [{"fa": "معنا پیش از فرم", "en": "Meaning before form"}, {"fa": "در هر مواجهه با آینه باید بدانیم چرا آن را به کار می‌بریم. ممکن است بخواهیم معنایی از بازتاب را بیان کنیم یا صرفاً پیوند آینه و نیل را در ذهن آدم‌ها تقویت کنیم. جذابیت بصری به‌تنهایی دلیل کافی برای استفاده از آن نیست.", "en": "Know why you are using the mirror in each encounter. You may want to express an aspect of reflection or simply strengthen the association between the mirror and NIL in people’s minds. Visual appeal alone is insufficient."}],
+    [{"fa": "جهان آدم‌ها در مرکز تصویر", "en": "People’s worlds at the center"}, {"fa": "در آینه‌ی نیل، بیش از آنکه بخواهیم خود نیل را به نمایش بگذاریم، به دنبال پیش چشم آوردن آدم‌ها، روابط و جهان‌هایشان هستیم.", "en": "In NIL’s mirror, we want people to see themselves, their relationships and their worlds. Showing NIL itself takes second place."}],
+    [{"fa": "تأکید بر «ما»، نه صرفاً «من»", "en": "Emphasize “us” as well as “me”"}, {"fa": "آدم‌ها اغلب برای دیدن خودشان به سراغ آینه می‌روند. می‌خواهیم در نیل وجه دیگری از این تجربه را پررنگ کنیم: دیدن خود در کنار دیگران و در نسبت با جهان‌هایی که به آن‌ها تعلق داریم.", "en": "People often look in a mirror to see themselves. At NIL we want to bring out another side of that experience, seeing ourselves alongside others and in relation to the worlds we belong to."}],
+    [{"fa": "استمرار بدون یکنواختی", "en": "Consistency without uniformity"}, {"fa": "باید در کاربردهای متفاوت آینه، مختصات مشترکی وجود داشته باشد که آدم‌ها بتوانند آن را به نیل نسبت دهند. در عین حال، این مختصات نباید آن‌قدر محدودکننده باشند که امکان حضور آینه در جهان‌های متفاوت را از ما بگیرند.", "en": "Different uses of the mirror should share enough recognizable features for people to associate them with NIL. Those features should leave room for the mirror to belong in many different worlds."}],
+    [{"fa": "اقتدار آرام", "en": "Calm authority"}, {"fa": "در استفاده از آینه باید به شخصیت کیمیاگر خردمند نیل وفادار بمانیم. آنچه به دنبالش هستیم کیفیت و سادگی‌ست، نه زرق‌وبرق یا نمایش تجمل.", "en": "Stay true to NIL’s wise alchemist when using the mirror. Choose quality and simplicity over glitter and displays of luxury."}],
+    [{"fa": "اعتماد و کارکرد", "en": "Trust and function"}, {"fa": "در کاربردهای مالی و فیزیکی آینه، خوانایی، امنیت، حریم خصوصی، ایمنی و کارکرد اصلی هر چیز بر کیفیت بصری آن مقدم است.", "en": "In financial and physical applications, legibility, security, privacy, safety and the primary function of each object take precedence over visual appeal."}]
+  ],
 },
 photoRules: [
   [{fa:'سیاه‌وسفید',en:'Black and white'},{fa:'عکس و فیلم همیشه سیاه‌وسفید است. از تصویر رنگی استفاده نکنید.',en:'Photo and film are always black and white. Do not use color images.'}],
@@ -88,6 +114,11 @@ sec: {
   'pattern-gradient':{t:{fa:'پترن گرادیانی',en:'Gradient pattern'}},
   'pattern-linear':{t:{fa:'پترن خطی',en:'Linear pattern'}},
   // icon
+  'element-origin':{"t": {"fa": "باهم‌بودن", "en": "Togetherness"}, "p": {"fa": ["جهان نیل از جهان آدم‌ها آغاز می‌شود. برای شکل‌دادن به یک «ما» کافی‌ست بخشی از جهانمان را با هم شریک باشیم. از این باهم‌بودن قدرتی شکل می‌گیرد که همیشه به چشممان نمی‌آید. در نیل می‌کوشیم حاصل این قدرت، گاهی در شرایط بهتر یک خرید و گاهی در دسترسی به تجربه‌ای تازه، به خود آدم‌ها برگردد تا تعلقشان به جهان‌هایشان عمیق‌تر شود. نیل ارزش باهم‌بودن را به خود آدم‌ها بازتاب می‌دهد."], "en": ["NIL begins with the worlds people inhabit. Sharing part of our world is enough to form an “us”. Together we gain a strength we may never notice. NIL helps that strength return to people through better terms on a purchase or access to a new experience, deepening their sense of belonging. NIL reflects the value of being together back to the people who create it."]}},
+  'element-light':{"t": {"fa": "بازتاب", "en": "Reflection"}, "p": {"fa": ["بازتاب چه شکل دیدنی و ملموسی می‌تواند داشته باشد؟ به آینه و اتفاقی که در برخورد نور با آن می‌افتد نگاه کنیم. این شباهت‌ها استعاره‌هایی برای فهم نقش نیل‌اند."], "en": ["What shape could reflection take in the tangible world? Consider a mirror and what happens when light meets it. These parallels offer a metaphor for NIL’s role."]}},
+  'element-mirror':{"t": {"fa": "آینه", "en": "Mirror"}, "p": {"fa": ["آینه را به‌عنوان المان اصلی نیل انتخاب کرده‌ایم. آینه صورت مادی بازتاب است. بخشی از جهان آدم‌ها را پیش چشم خودشان می‌آورد و با حضور هر آدم، تصویر تازه‌ای می‌سازد."], "en": ["We chose the mirror as NIL’s primary brand element. It gives reflection a physical form, showing people part of their own world and changing with each person who steps into view."]}},
+  'element-uses':{"t": {"fa": "کاربردها", "en": "Applications"}, "p": {"fa": ["می‌خواهیم آدم‌ها با دیدن آینه به یاد نیل بیفتند. ابتدا آینه را کنار نام و نشان نیل می‌آوریم. پیش از استفادهٔ مستقل از آن، می‌سنجیم چند نفر این پیوند را می‌شناسند و چقدر آن را مختص نیل می‌دانند."], "en": ["We want the mirror to bring NIL to mind. Start by pairing it with the NIL name and sign. Before using it alone, measure how many people recognize the connection and how uniquely they associate it with NIL."]}},
+  'element-rules':{"t": {"fa": "اصول", "en": "Principles"}},
   'icon-base':{t:{fa:'گرید و عناصر پایه',en:'Grid and base elements'},p:{fa:['پیکتوگرام‌ها روی گرید ۲۴ پیکسلی طراحی می‌شوند و عناصرشان از برش‌های لوگوتایپ گرفته شده است.'],en:['Pictograms are drawn on a 24px grid, and their elements are cut from the logotype.']}},
   'icon-pictograms':{t:{fa:'پیکتوگرام‌ها',en:'Pictograms'},p:{fa:['پیکتوگرام‌ها عنصر خط منحنی لوگوی برند را در خود دارند.'],en:['The pictograms incorporate the curved line element derived from the brand logo.']}},
   'icon-icons':{t:{fa:'آیکن‌ها',en:'Icons'},p:{fa:['آیکن‌ها همان سبک و زبان بصری را دنبال می‌کنند، اما بدون خط منحنی.'],en:['The icons follow the same visual style and design language, but are presented without the curved line element.']}},

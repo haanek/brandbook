@@ -82,6 +82,55 @@ const card = k => `<div class="bcard" style="--t:${IDS[k]}">${k === 'group' ? lo
 
 /* ---------- section bodies ---------- */
 const B = T.brand;
+const numberLabel = n => n.toLocaleString(lang === 'fa' ? 'fa' : 'en', { minimumIntegerDigits: 2, useGrouping: false });
+function applicationBoard() {
+  return `<div class="use-board">
+    <div class="board-tools"><span>${t(T.mirror.move)}</span><button type="button">${t(T.mirror.reset)}</button></div>
+    <div class="paper-field">${T.mirror.uses.map(([title, copy],i)=>`<article class="paper" tabindex="0" aria-label="${t(title)}">
+      <div class="paper-grip"><span>${numberLabel(i+1)}</span><i aria-hidden="true"></i></div>
+      <h3>${t(title)}</h3><p>${t(copy)}</p></article>`).join('')}</div>
+  </div>`;
+}
+function enableBoard(board) {
+  const field = $('.paper-field',board), cards = $$('.paper',field);
+  let top = 1;
+  function reset() {
+    cards.forEach(card => { card.style.removeProperty('translate'); card.style.removeProperty('z-index'); });
+  }
+  $('button',board).onclick = reset;
+  const observer = new ResizeObserver(reset);
+  observer.observe(field);
+  for (const card of cards) {
+    let drag;
+    function move(dx,dy) {
+      const bound = field.getBoundingClientRect(), box = card.getBoundingClientRect();
+      const clamp = (n,min,max) => Math.max(min,Math.min(n,max));
+      const [x,y] = card.style.translate.split(' ').map(parseFloat);
+      card.style.translate = `${(x||0)+clamp(dx,bound.left-box.left,bound.right-box.right)}px ${(y||0)+clamp(dy,bound.top-box.top,bound.bottom-box.bottom)}px`;
+    }
+    card.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0 || (e.pointerType === 'touch' && !e.target.closest('.paper-grip'))) return;
+      card.style.zIndex = ++top;
+      card.setPointerCapture(e.pointerId);
+      drag = e;
+      card.classList.add('moving');
+    };
+    card.onpointermove = e => {
+      if (drag?.pointerId !== e.pointerId) return;
+      move(e.clientX-drag.clientX,e.clientY-drag.clientY);
+      drag = e;
+    };
+    card.onlostpointercapture = () => {drag = null; card.classList.remove('moving');};
+    card.onkeydown = e => {
+      const step = e.shiftKey ? 40 : 10;
+      const delta = {ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0]}[e.key];
+      if (delta) { e.preventDefault(); card.style.zIndex=++top; move(...delta); }
+    };
+  }
+  return () => observer.disconnect();
+}
+let clearBoard;
+const ruleList = rules => `<ol class="rules">${rules.map(([a, b], i) => `<li><i>${(i + 1).toLocaleString(lang === 'fa' ? 'fa' : 'en')}</i><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>`;
 const body = {
   'brand-essence': () => `<p class="say">${t(B.essence)}</p>`,
   'brand-logic': () => `<ol class="chain" data-see><li class="track" aria-hidden="true"><i></i></li>${B.logic.map(x => `<li>${t(x)}</li>`).join('')}</ol>`,
@@ -108,10 +157,16 @@ const body = {
   'typography-peyda': () => spec(2, 'کارت ویزیت', [['Thin', 100], ['Extra Light', 200], ['Light', 300], ['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold', 700], ['Extra Bold', 800], ['Black', 900]], 800),
   'pattern-gradient': () => { const a = [1, 2, 3, 4, 5, 6, 7], on = 6; return `<div class="pt" data-pt><div class="view">${a.map(i => `<img src="dl/pattern/nil-pattern-A${i}.svg" alt="Pattern A${i}" class="${i === on ? 'on' : ''}">`).join('')}</div><div class="thumbs">${a.map(i => `<button type="button" aria-label="Pattern A${i}" aria-pressed="${i === on}">${img(`dl/pattern/nil-pattern-A${i}.svg`)}</button>`).join('')}</div></div>`; },
   'pattern-linear': () => `<div class="lin">${stage(img('dl/pattern/nil-pattern-B1.svg', 'Pattern B1'), 'r')}<div class="two gap">${stage(img('dl/pattern/nil-pattern-B2.svg', 'Pattern B2'), 'r dark')}${stage(img('dl/pattern/nil-pattern-B3.svg', 'Pattern B3'), 'r dark')}</div></div>`,
+  'element-light': () => `<div class="parallel"><div class="column-labels"><b>${t(T.mirror.surface)}</b><b>${t(T.mirror.nil)}</b></div>
+    ${T.mirror.parallels.map(([title,mirror,nil])=>`<div><h3>${t(title)}</h3><p>${t(mirror)}</p><p>${t(nil)}</p></div>`).join('')}</div>
+    <p class="cap" dir="ltr">OpenStax · Reflection and plane mirrors</p>`,
+  'element-mirror': () => `<dl class="defs">${pair(T.mirror.facets)}</dl><p class="afterword">${t(T.mirror.people)}</p>`,
+  'element-uses': applicationBoard,
+  'element-rules': () => ruleList(T.mirror.rules),
   'icon-base': () => `<div class="two">${stage(img('img/icon-grid.webp', '24px grid'), 'sq')}${stage(img('img/icon-elements.webp', 'base elements'), 'sq').replace('<img', '<img style="object-fit:contain;padding:8%"')}</div>`.replace('<img src="img/icon-grid', '<img style="object-fit:contain;padding:8%" src="img/icon-grid'),
   'icon-pictograms': () => `<div class="pics">${V.pic.map(p => `<div><svg viewBox="${p.vb}" fill="currentColor">${p.s}</svg></div>`).join('')}</div>${toggle('pics', [['', t(T.ui.white)], ['inv', t(T.ui.black)]])}`,
   'icon-icons': () => `<div class="three icons">${V.ico.map(p => stage(`<svg viewBox="${p.vb}" fill="currentColor">${p.s}</svg>`, 'sq')).join('')}</div>`,
-  'photography-rules': () => `<ol class="rules">${T.photoRules.map(([a, b], i) => `<li><i>${(i + 1).toLocaleString(lang === 'fa' ? 'fa' : 'en')}</i><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>`,
+  'photography-rules': () => ruleList(T.photoRules),
   'photography-samples': () => `<div class="four">${PHOTOS.map(photo).join('')}</div>`,
   'subbrand-business': () => sub('biz', '#54bfed'),
   'subbrand-experience': () => sub('exp', '#ff6e6e'),
@@ -128,7 +183,7 @@ const body = {
 const order = Object.keys(T.chapters), secsOf = c => Object.keys(T.sec).filter(s => s.startsWith(c + '-'));
 
 /* ---------- views ---------- */
-const PEEK = { photography: img('img/photo/market.webp'), brand: img('dl/pattern/nil-pattern-A3.svg'), logo: `<div style="width:52%">${sign()}</div>`, color: '<div style="width:100%;height:100%;background:linear-gradient(0deg,#95c83d 10%,#000 10%)"></div>', typography: '<div style="font-weight:900;font-size:min(13vw,190px);line-height:1.5">یک</div>', pattern: img('dl/pattern/nil-pattern-B2.svg'), icon: `<svg viewBox="${V.pic[2].vb}" fill="currentColor" width="52%">${V.pic[2].s}</svg>`, subbrand: `<svg viewBox="${V.exp[1].vb}" width="66%" style="--tag:#ff6e6e">${V.exp[1].s}</svg>`, stationery: `<div style="width:56%">${logo('fa')}</div>`, download: img('dl/pattern/nil-pattern-A5.svg') };
+const PEEK = { element: `<div class="line-peek" aria-hidden="true"></div>`, photography: img('img/photo/market.webp'), brand: img('dl/pattern/nil-pattern-A3.svg'), logo: `<div style="width:52%">${sign()}</div>`, color: '<div style="width:100%;height:100%;background:linear-gradient(0deg,#95c83d 10%,#000 10%)"></div>', typography: '<div style="font-weight:900;font-size:min(13vw,190px);line-height:1.5">یک</div>', pattern: img('dl/pattern/nil-pattern-B2.svg'), icon: `<svg viewBox="${V.pic[2].vb}" fill="currentColor" width="52%">${V.pic[2].s}</svg>`, subbrand: `<svg viewBox="${V.exp[1].vb}" width="66%" style="--tag:#ff6e6e">${V.exp[1].s}</svg>`, stationery: `<div style="width:56%">${logo('fa')}</div>`, download: img('dl/pattern/nil-pattern-A5.svg') };
 const homeView = () => `<div class="chapter"><section class="cover"><div class="big">${sign()}</div><div class="covertext"><h1>${t(T.home.title)}</h1><p>${t(T.home.p)}</p></div></section>
   <nav class="index" aria-label="${t(T.ui.contents)}"><ul>${order.map(c => `<li class="${T.chapters[c].soon ? 'soon' : ''}"><a href="#${c}" data-c="${c}">${t(T.chapters[c])}<small>${t(T.chapters[c].d)}</small></a></li>`).join('')}</ul><div class="peek" aria-hidden="true">${order.map((c, i) => `<div data-c="${c}" class="${i ? '' : 'on'}">${PEEK[c] || `<div class="void">${wave}</div>`}</div>`).join('')}</div></nav></div>`;
 function skillTable() {
@@ -156,7 +211,7 @@ function skillTable() {
   </div>`;
 }
 const chapterView = c => { const C = T.chapters[c];
-  return `<article class="chapter"><header class="title"><h1><span>${t(T.chapters[c])}</span></h1><p class="crumb"><a href="#home">${t(T.ui.root)}</a> / ${t(T.chapters[c])}</p></header>${c === 'skills' ? skillTable() : C.soon ? `<div class="lead empty">${C.p ? `<p>${t(C.p)}</p>` : ''}<p>${t(T.ui.empty)}</p></div>` : ''}${secsOf(c).map(s => { const d = T.sec[s]; return `<section class="sec" id="${s}"><h2>${t(d.t)}</h2>${d.p ? `<div class="${/worldview|purpose/.test(s) ? 'say' : 'lead'}">${t(d.p).map(p => `<p>${p}</p>`).join('')}</div>` : ''}${body[s] ? body[s]() : ''}</section>`; }).join('')}</article>`; };
+  return `<article class="chapter"><header class="title"><h1><span>${t(T.chapters[c])}</span></h1><p class="crumb"><a href="#home">${t(T.ui.root)}</a> / ${t(T.chapters[c])}</p></header>${c === 'skills' ? skillTable() : C.soon ? `<div class="lead empty">${C.p ? `<p>${t(C.p)}</p>` : ''}<p>${t(T.ui.empty)}</p></div>` : ''}${secsOf(c).map((s,i) => { const d = T.sec[s]; return `<section class="sec${c === 'element' ? ' essay' : ''}" id="${s}">${c === 'element' ? `<span class="folio" aria-hidden="true">${numberLabel(i+1)}</span>` : ''}<h2>${t(d.t)}</h2>${d.p ? `<div class="${/worldview|purpose/.test(s) ? 'say' : 'lead'}">${t(d.p).map(p => `<p>${p}</p>`).join('')}</div>` : ''}${body[s] ? body[s]() : ''}</section>`; }).join('')}</article>`; };
 
 let cur = null, spy = [], lock = 0;
 const viewHTML = v => v === 'home' ? homeView() : chapterView(v);
@@ -208,7 +263,8 @@ function mark() {
 }
 function route(first) {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'home';
-  const h = ['skills-chatgpt', 'skills-claude'].includes(hash) ? 'skills' : hash, isSec = h in T.sec, view = isSec ? h.split('-')[0] : (h in T.chapters ? h : 'home');
+  const legacyElement = new Map([['element-worlds','element-light'],['element-role','element-origin'],['element-recognition','element-uses'],['element-essence','element-rules'],['element-path','element-rules']]);
+  const h = legacyElement.get(hash) || (['skills-chatgpt', 'skills-claude'].includes(hash) ? 'skills' : hash), isSec = h in T.sec, view = isSec ? h.split('-')[0] : (h in T.chapters ? h : 'home');
   const fresh = view !== cur; if (fresh) show(view);
   closeMenu();
   if (isSec) { const go = b => document.getElementById(h)?.scrollIntoView({ behavior: b }); fresh ? (go('auto'), setTimeout(() => go('auto'), 350)) : go(matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'); }
@@ -226,6 +282,9 @@ function sweep(c) { // the construction wipes in once, then rests where half of 
   requestAnimationFrame(f);
 }
 function wire() {
+  clearBoard?.();
+  const board = $('.use-board');
+  clearBoard = board ? enableBoard(board) : null;
   $$('[data-cmp]').forEach(c => { setX(c, 0); seen.observe(c); const inp = $('input', c);
     inp.addEventListener('input', () => { c._run = 0; c.style.setProperty('--x', inp.value + '%'); });
     const mv = e => { const r = c.getBoundingClientRect(); c._run = 0; setX(c, Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1)); };
