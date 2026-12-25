@@ -1,6 +1,6 @@
 ---
 name: nil-brand-review
-description: Audit existing NIL (نیل) text, campaigns, partnership briefs, slides, documents and visuals against the NIL brandbook. Use for بازبینی برند نیل, کنترل کیفیت or pre-publication checks. For creation from scratch use NIL Brand Core instead.
+description: Audit existing NIL (نیل) text, campaigns, partnership briefs, slides, documents and visuals against the NIL brandbook. Use for بازبینی برند نیل, کنترل کیفیت or pre-publication checks. For creation from scratch use NIL Brand Core instead. Includes NIL mirror and reflection concepts (المان نیل، آینه و بازتاب).
 ---
 
 # NIL Brand Review
@@ -32,6 +32,14 @@ Prioritize factual or financial risk and clear identity violations, then editori
 - Check Persian YekanBakh and English Mark Pro. Peyda is reserved for business cards, name Extra Bold and role Semi Bold. Inspect actual font runs and fallback where possible. Use licensed files internally only.
 - For photography and film inspect all five rules. Judge diversity across the series where available. Do not apply photography rules to a colored brand pattern.
 - For copy distinguish current services from aspirations. Check the relationship between belonging and tangible benefit, the agency of the Rahbar and the fit of a Merchant. Keep routine notices concise. Treat calm authority as editorial guidance. Flag conflicts with the brief separately from brand rules.
+
+## Review the mirror in context
+
+Read [NIL’s mirror](references/element.md) when the artifact uses reflection, claims to represent NIL’s element or is being assessed for a reflection brief. Absence of a mirror is not a violation. Distinguish a missing brief requirement from a brand violation. A glossy finish alone is insufficient evidence of the intended concept.
+
+Check all six element-rules against visible evidence. What does the reflection reveal or help people remember? Are people, relationships and belonging central? Are shared cues consistent while allowing different communities to remain distinct? Does the execution show quiet authority? Prioritize legibility, privacy, security, physical safety and function. Cite the applicable principle by name and suggest the smallest repair.
+
+Use element-uses for specific contexts. With a standalone mirror, request evidence of recognition and uniqueness before endorsing it as a brand identifier. Until then recommend pairing with the name and sign. Do not invent a numerical threshold. Distinguish examples from mandates. For instance, an event that requires public photo sharing conflicts with voluntary participation. An event photo without consent information calls for verification. A plain product summary showing real member benefits can express reflection without reflective graphics.
 
 ## Calibration
 

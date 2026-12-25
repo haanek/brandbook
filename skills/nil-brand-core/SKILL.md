@@ -1,6 +1,6 @@
 ---
 name: nil-brand-core
-description: Create, adapt or review Persian and English copy, proposals, visuals and brand decisions for NIL (نیل), NIL Group, Card, Business and Experience. Use for هویت برند نیل, بررسی انطباق با برندبوک نیل and NIL community or partnership briefs. Avoid unrelated meanings of nil.
+description: Create, adapt or review Persian and English copy, proposals, visuals and brand decisions for NIL (نیل), NIL Group, Card, Business and Experience. Use for هویت برند نیل, بررسی انطباق با برندبوک نیل and NIL community or partnership briefs. Avoid unrelated meanings of nil. Includes NIL mirror and reflection concepts (المان نیل، آینه و بازتاب).
 ---
 
 # NIL Brand Core
@@ -31,6 +31,14 @@ For a decision or partnership, distinguish Rahbar (راه‌بر), Hamrah (هم�
 
 For writing, interpret «اقتدار آرام» as clear, assured language grounded in facts. Start with the reader's situation or action. Explain the real benefit in everyday language. Adapt the register to the community. Avoid unsupported superlatives. These are editorial interpretations. The verbal identity chapter is unfinished. Preserve the difference between a planned service and an available one. In translation use natural equivalents and preserve brand names and roles.
 
+## Design with reflection
+
+Read [NIL’s mirror](references/element.md) when developing brand concepts, imagery, campaigns, touchpoints or stories about belonging. For a chapter explanation follow its order: togetherness, reflection, mirror, applications, principles. Preserve the four paired analogies. For everyday tasks use only the relevant ideas.
+
+Start with a real relationship and the value members create together. Decide what people should recognize about themselves alongside others. Choose a mirror, reflection in a surface, or a way of showing a benefit linked to membership. Use the element selectively. A plain reminder may need none. For example, a product view can show actual benefits by community without a mirror illustration. Never invent transactions or savings.
+
+When introducing the mirror, pair it with NIL’s name and official sign. Rely on it alone only with evidence of recognition and uniqueness. Keep artwork intact. Apply all six principles in element-rules: purpose, people, shared identity, continuity with variation, quiet authority, and trust and function. Check the medium-specific safeguards in element-uses. For an event, make photography and sharing optional. For a reflective payment card, flag issuer approval, durability and legibility before production. Treat these applications as proposals, not live features.
+
 ## Apply the visual system
 
 - General NIL uses the published black/green 90/10 composition as a guide. Use the palette in Visual rules. Do not treat 10% as a pixel audit or apply green to every identity. NIL Group is monochrome, NIL Card green #95C83D, NIL Business blue #54BFED, NIL Experience red #FF6E6E. These identifiers do not authorize recoloring a logo.
@@ -43,7 +51,7 @@ For writing, interpret «اقتدار آرام» as clear, assured language grou
 
 For creation, deliver the requested work first. Mention only consequential assumptions or unresolved production issues. For review, locate each issue, cite the matching section or diagram, explain the impact and give a specific edit. Distinguish confirmed violations, recommendations and items that cannot be verified. Inspect rendered files when possible. A screenshot cannot establish the exact font or original color values. Do not certify uninspected work.
 
-Verbal identity, composition, elements, illustration, presentation, workplace and product chapters remain open. No minimum logo size, official sign meaning or logo motion is specified. Label new solutions as proposals. If sources disagree (including nil.tech vs nilcard.ir), confirm the intended address or source before finalizing.
+The brandbook has no complete verbal, composition, illustration, presentation, workplace or product system. No minimum logo size, official sign meaning or logo motion is specified. Label new solutions as proposals. If sources disagree (including nil.tech vs nilcard.ir), confirm the intended address or source before finalizing.
 
 ## Examples of judgment
 

@@ -34,6 +34,30 @@ for key, value in data['sec'].items():
         platform += section(key, [value, data['brand'].get(field, [])])
 (refs / 'platform.md').write_text(platform, encoding='utf8')
 
+# Keep each analogy paired and exclude interface-only drag/reset labels.
+mirror = data['mirror']
+element = ['# المان نیل | NIL brand element']
+for key, value in data['sec'].items():
+    if not key.startswith('element-'):
+        continue
+    element.append('## ' + key + ' · ' + ' / '.join(lines(value['t'])))
+    element.extend(lines(value.get('p', [])))
+    if key == 'element-light':
+        for title, surface, nil in mirror['parallels']:
+            element.append('### ' + ' / '.join(lines(title)))
+            for lang in ('fa', 'en'):
+                for label, text in [('surface', surface), ('nil', nil)]:
+                    element.append(f"**{mirror[label][lang]}** — {text[lang]}")
+    for chapter, field in [('element-mirror', 'facets'), ('element-uses', 'uses'),
+                           ('element-rules', 'rules')]:
+        if key == chapter:
+            for title, text in mirror[field]:
+                element.append('### ' + ' / '.join(lines(title)))
+                element.extend(lines(text))
+    if key == 'element-mirror':
+        element.extend(lines(mirror['people']))
+(refs / 'element.md').write_text('\n\n'.join(element) + '\n', encoding='utf8')
+
 visual = '# NIL Visual Guideline 0.1 · Brandbook\n\n'
 extra = {
     'logo-space': [data['cap']['space' + str(i)] for i in range(1, 4)],
@@ -51,7 +75,7 @@ extra = {
                       + (' · CMYK ' + c['c'] if 'c' in c else '') for c in data['colors']]
 }
 for key, value in data['sec'].items():
-    if key.split('-')[0] in ('brand', 'skills', 'download'):
+    if key.split('-')[0] in ('brand', 'element', 'skills', 'download'):
         continue
     visual += section(key, [value, extra.get(key, [])])
 visual += section('Font license', data['sec']['download-font'])
