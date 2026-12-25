@@ -51,7 +51,7 @@ When introducing the mirror, pair it with NIL’s name and official sign. Rely o
 
 For creation, deliver the requested work first. Mention only consequential assumptions or unresolved production issues. For review, locate each issue, cite the matching section or diagram, explain the impact and give a specific edit. Distinguish confirmed violations, recommendations and items that cannot be verified. Inspect rendered files when possible. A screenshot cannot establish the exact font or original color values. Do not certify uninspected work.
 
-The brandbook has no complete verbal, composition, illustration, presentation, workplace or product system. No minimum logo size, official sign meaning or logo motion is specified. Label new solutions as proposals. If sources disagree (including nil.tech vs nilcard.ir), confirm the intended address or source before finalizing.
+The brandbook has no complete verbal, composition, illustration, presentation, workplace or product system. No minimum logo size, official sign meaning or logo motion is specified. Label new solutions as proposals. Use nilcard.ir for NIL’s website. If sources disagree on other details, confirm the intended source before finalizing.
 
 ## Examples of judgment
 

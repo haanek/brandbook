@@ -147,7 +147,7 @@ const body = {
   'logo-space': () => `${stage(img('img/clear-lockup.svg', 'clear space'), 'r', t(T.cap.space1))}<div class="two gap">${stage(img('img/clear-logotype.svg', 'clear space'), 'r', t(T.cap.space2))}${stage(img('img/clear-sign.svg', 'clear space'), 'r', t(T.cap.space3))}</div>`,
   'logo-partnership': () => stage(img('img/partnership.svg', 'Snapp! | NIL'), 'r'),
   'logo-media': () => `<div class="two">${stage(img('img/media-grid.svg', 'media icon grid'), 'sq')}${stage(img('img/media-phone.svg', 'app icon on phone'), 'sq')}</div>`,
-  'logo-favicon': () => stage(img('img/favicon.svg', 'favicon in browser tab')),
+  'logo-favicon': () => stage(img('img/favicon.svg?v=2', 'favicon in browser tab')),
   'logo-color': () => `<div class="stage r colorstage"><div class="layer on" style="background:#fff" data-l="w"></div><div class="layer" style="background:#000" data-l="b"></div><div class="layer rainbow" data-l="c"></div>${lockup('fa')}</div>${toggle('logobg', [['w', t(T.ui.white)], ['b', t(T.ui.black)], ['c', t(T.ui.colorful)]])}`,
   'logo-crimes': crimes,
   'color-palette': () => `<div class="pal">${T.colors.map(c => `<button type="button" class="sw ${c.k || ''}" data-copy="${c.h}" style="background:${c.h};color:${c.w ? '#fff' : '#000'}${c.b ? ';box-shadow:inset 0 0 0 1px #d9d9d9' : ''}"><dl><dt>HEX</dt><dd>${c.h}</dd>${c.k ? `<dt>RGB</dt><dd>${c.r}</dd><dt>CMYK</dt><dd>${c.c}</dd>` : `<dt>RGB</dt><dd>${c.r}</dd>`}</dl><b>${t(c.n)}</b><span class="ok">${t(T.ui.copied)}</span></button>`).join('')}</div>`,
@@ -180,12 +180,54 @@ const body = {
   'download-pictogram': () => dls('pictogram'),
   'download-photo': () => `<button type="button" class="btn zip" data-zip="photo">${t(T.cap.zipPh)}</button><div class="dls">${PHOTOS.map(k => `<div class="dl shots">${photo(k)}<div class="act"><span>${t(T.cap.ph[k])}</span><div><button type="button" data-save="dl/photo/nil-photo-${k}.png">PNG</button></div></div></div>`).join('')}</div>`
 };
-const order = Object.keys(T.chapters), secsOf = c => Object.keys(T.sec).filter(s => s.startsWith(c + '-'));
+const secsOf = c => Object.keys(T.sec).filter(s => s.startsWith(c + '-'));
+const name = (fa, en) => ({ fa, en });
+const pending = (fa, en) => ({ ...name(fa, en), d: T.ui.empty, soon: true });
+const pages = { ...T.chapters, architecture: pending('معماری برند', 'Brand architecture'), guardrails: { ...name('مرزها', 'Guardrails'), d: name('۱۲ مرز در چهار حوزه', '12 guardrails in four areas') } };
+const chapter = (id, label = pages[id]) => ({ id, label });
+const group = (id, fa, en, children) => ({ id, label: name(fa, en), children });
+const roots = [
+  chapter('home', name('خانه', 'Book')),
+  chapter('brand', name('پلتفرم', 'Platform')),
+  group('architecture-group', 'معماری', 'Architecture', [chapter('architecture'), chapter('subbrand')]),
+  chapter('guardrails'),
+  group('guidelines', 'نمودها', 'Guidelines', [
+    chapter('element'),
+    chapter('verbal'),
+    group('visual', 'هویت بصری', 'Visual Identity', ['logo','color','typography','pattern','icon','photography'].map(id => chapter(id))),
+    group('applications', 'کاربردها', 'Applications', [chapter('stationery'), chapter('product')])
+  ]),
+  chapter('skills'),
+  chapter('download', name('منابع', 'Assets'))
+];
+const paths = new Map();
+function indexNodes(nodes, parents = []) {
+  for (const node of nodes) {
+    const path = [...parents, node];
+    if (node.children) indexNodes(node.children, path);
+    else paths.set(node.id, path);
+  }
+}
+indexNodes(roots);
+// Visual identity stops at the page. Section anchors remain available in the article.
+const menuSections = id => paths.get(id)?.some(n => n.id === 'visual') ? [] : secsOf(id);
+const order = [...paths.keys()].filter(id => id !== 'home');
 
 /* ---------- views ---------- */
 const PEEK = { element: `<div class="line-peek" aria-hidden="true"></div>`, photography: img('img/photo/market.webp'), brand: img('dl/pattern/nil-pattern-A3.svg'), logo: `<div style="width:52%">${sign()}</div>`, color: '<div style="width:100%;height:100%;background:linear-gradient(0deg,#95c83d 10%,#000 10%)"></div>', typography: '<div style="font-weight:900;font-size:min(13vw,190px);line-height:1.5">یک</div>', pattern: img('dl/pattern/nil-pattern-B2.svg'), icon: `<svg viewBox="${V.pic[2].vb}" fill="currentColor" width="52%">${V.pic[2].s}</svg>`, subbrand: `<svg viewBox="${V.exp[1].vb}" width="66%" style="--tag:#ff6e6e">${V.exp[1].s}</svg>`, stationery: `<div style="width:56%">${logo('fa')}</div>`, download: img('dl/pattern/nil-pattern-A5.svg') };
-const homeView = () => `<div class="chapter"><section class="cover"><div class="big">${sign()}</div><div class="covertext"><h1>${t(T.home.title)}</h1><p>${t(T.home.p)}</p></div></section>
-  <nav class="index" aria-label="${t(T.ui.contents)}"><ul>${order.map(c => `<li class="${T.chapters[c].soon ? 'soon' : ''}"><a href="#${c}" data-c="${c}">${t(T.chapters[c])}<small>${t(T.chapters[c].d)}</small></a></li>`).join('')}</ul><div class="peek" aria-hidden="true">${order.map((c, i) => `<div data-c="${c}" class="${i ? '' : 'on'}">${PEEK[c] || `<div class="void">${wave}</div>`}</div>`).join('')}</div></nav></div>`;
+function homeIndex(nodes, groupId) {
+  return `<ul${groupId ? ` id="index-${groupId}" hidden` : ''}>${nodes.map(({ id, children, label }) => {
+    const sections = menuSections(id);
+    if (children || sections.length) {
+      const submenu = children ? homeIndex(children, id) : `<ul id="index-${id}" hidden>${sections.map(key =>
+        `<li><a href="#${key}" data-c="${id}">${t(T.sec[key].t)}</a></li>`).join('')}</ul>`;
+      return `<li><button type="button" data-c="${id}" aria-expanded="false" aria-controls="index-${id}">${t(label)}</button>${submenu}</li>`;
+    }
+    return `<li class="${pages[id].soon ? 'soon' : ''}"><a href="#${id}" data-c="${id}">${t(label)}</a></li>`;
+  }).join('')}</ul>`;
+}
+const homeView = () => `<div class="chapter"><section class="cover"><div class="big">${sign()}</div><div class="covertext"><h1>${t(T.home.title)}</h1></div></section>
+  <nav class="index" aria-label="${t(T.ui.contents)}">${homeIndex(roots.filter(n => n.id !== "home"))}<div class="peek" aria-hidden="true">${order.map((c, i) => `<div data-c="${c}" class="${i ? '' : 'on'}">${PEEK[c] || `<div class="void">${wave}</div>`}</div>`).join('')}</div></nav></div>`;
 function skillTable() {
   const copy = T.skills, platforms = ['ChatGPT', 'Claude'];
   const base = 'https://github.com/haanek/brandbook/raw/refs/heads/main/skills/';
@@ -210,30 +252,150 @@ function skillTable() {
     </table>
   </div>`;
 }
-const chapterView = c => { const C = T.chapters[c];
-  return `<article class="chapter"><header class="title"><h1><span>${t(T.chapters[c])}</span></h1><p class="crumb"><a href="#home">${t(T.ui.root)}</a> / ${t(T.chapters[c])}</p></header>${c === 'skills' ? skillTable() : C.soon ? `<div class="lead empty">${C.p ? `<p>${t(C.p)}</p>` : ''}<p>${t(T.ui.empty)}</p></div>` : ''}${secsOf(c).map((s,i) => { const d = T.sec[s]; return `<section class="sec${c === 'element' ? ' essay' : ''}" id="${s}">${c === 'element' ? `<span class="folio" aria-hidden="true">${numberLabel(i+1)}</span>` : ''}<h2>${t(d.t)}</h2>${d.p ? `<div class="${/worldview|purpose/.test(s) ? 'say' : 'lead'}">${t(d.p).map(p => `<p>${p}</p>`).join('')}</div>` : ''}${body[s] ? body[s]() : ''}</section>`; }).join('')}</article>`; };
+for (const area of T.guardrails.areas) T.sec[area.id] = area;
+
+const dateFormats = {
+  fa: new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeZone: 'Asia/Tehran' }),
+  en: new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Asia/Tehran' })
+};
+function chapterHeader(c) {
+  const iso = T.updated[c];
+  const date = dateFormats[lang].format(new Date(iso));
+  return `<header class="title"><h1><span>${t(pages[c])}</span></h1><time class="updated" datetime="${iso}">${lang === 'fa' ? 'از' : 'Since'} ${date}</time></header>`;
+}
+
+function guardrailsView() {
+  const { intro, introEn, areas } = T.guardrails;
+  const en = lang === 'en';
+  const digit = n => n.toLocaleString(lang);
+  let next = 1;
+  return `<article class="chapter guardrails" data-page="guardrails">
+    ${chapterHeader('guardrails')}
+    <div class="guard-intro">${(en ? introEn : intro).map(p => `<p>${p}</p>`).join('')}</div>
+    ${areas.map(area => {
+      const { id } = area;
+      const rules = en ? area.rulesEn : area.rules;
+      const start = next;
+      next += rules.length;
+      return `<section class="sec guard-area" id="${id}" aria-labelledby="${id}-heading">
+        <header><span class="folio" aria-hidden="true">${digit(start)}${en ? '–' : ' تا '}${digit(next - 1)}</span>
+          <h2 id="${id}-heading">${en ? area.headingEn : area.t.fa}</h2></header>
+        <ol start="${start}">${rules.map(([title, text], i) => `<li>
+          <h3><span>${digit(start + i)}.</span> ${title}</h3>
+          <p>${text}</p>
+        </li>`).join('')}</ol>
+      </section>`;
+    }).join('')}
+  </article>`;
+}
+
+const chapterView = c => { const C = pages[c];
+  return `<article class="chapter" data-page="${c}">${chapterHeader(c)}${c === 'skills' ? skillTable() : C.soon ? `<div class="lead empty">${C.p ? `<p>${t(C.p)}</p>` : ''}<p>${t(T.ui.empty)}</p></div>` : ''}${secsOf(c).map((s,i) => { const d = T.sec[s]; return `<section class="sec${c === 'element' ? ' essay' : ''}" id="${s}">${c === 'element' ? `<span class="folio" aria-hidden="true">${numberLabel(i+1)}</span>` : ''}<h2>${t(d.t)}</h2>${d.p ? `<div class="${/worldview|purpose/.test(s) ? 'say' : 'lead'}">${t(d.p).map(p => `<p>${p}</p>`).join('')}</div>` : ''}${body[s] ? body[s]() : ''}</section>`; }).join('')}</article>`; };
 
 let cur = null, spy = [], lock = 0;
-const viewHTML = v => v === 'home' ? homeView() : chapterView(v);
-const secLinks = c => secsOf(c).map(s => `<li><a href="#${s}">${t(T.sec[s].t)}</a></li>`).join('');
-/* Both menus show every chapter all the time; the sections open underneath (or beside) the one you are in. */
-const tocHTML = () => `<ul class="tree">${order.map(c => `<li class="ch${T.chapters[c].soon ? ' soon' : ''}" data-c="${c}"><a href="#${c}">${t(T.chapters[c])}</a>${secsOf(c).length ? `<div class="sub"><ul><li class="mark" aria-hidden="true">${wave}</li>${secLinks(c)}</ul></div>` : ''}</li>`).join('')}</ul>`;
-const navHTML = () => `<div class="g home"><div class="row"><a href="#home">${t(T.ui.home)}</a></div></div>` + order.map(c => { const C = T.chapters[c], has = secsOf(c).length; return `<div class="g${C.soon ? ' soon' : ''}" data-c="${c}"><div class="row"><a href="#${c}" data-c="${c}">${t(C)}</a>${has ? `<button type="button" aria-expanded="false" aria-label="${t(C)}"></button>` : C.soon ? `<small>${t(T.ui.soon)}</small>` : ''}</div><div class="sub"><div><p class="pt-t">${t(C)}</p>${has ? `<ul>${secLinks(c)}</ul>` : `<p class="pt-e">${t(C.soon ? T.ui.empty : C.d)}</p>`}</div></div></div>`; }).join('');
+// Only sibling pages in these groups share a scrolling document.
+const continuous = new Set(['architecture-group', 'visual', 'applications']);
+function stream(view) {
+  const parent = paths.get(view).at(-2);
+  return continuous.has(parent?.id) ? parent.children : [paths.get(view).at(-1)];
+}
+const viewHTML = v => v === 'home' ? homeView() : v === 'guardrails' ? guardrailsView()
+  : stream(v).map(node => chapterView(node.id)).join('');
+let articles = [];
+function positionVisualMarker() {
+  const active = $('#toc [data-c="visual"] .ch.on');
+  if (active) $('.mark', active.parentElement).style.setProperty('--center', (active.offsetTop + active.offsetHeight / 2) + 'px');
+}
+function activate(view) {
+  cur = view;
+  const article = articles.find(a => a.dataset.page === view);
+  spy = article ? $$('.sec', article) : [];
+  reveal();
+  positionVisualMarker();
+  labels();
+}
+const secLinks = c => menuSections(c).map(s => `<li><a href="#${s}">${T.sec[s].t.en}</a></li>`).join('');
+// The sidebar and the second pane of the menu share the same nested branches.
+function entry(node) {
+  const title = node.label.en;
+  return node.children ? `<button class="branch" type="button" aria-expanded="false">${title}</button>`
+    : `<a href="#${node.id}">${title}</a>`;
+}
+const marker = `<li class="mark" aria-hidden="true">${wave}</li>`;
+function branches(nodes, visual = false) {
+  return `<ul>${visual ? marker : ''}${nodes.map(node => {
+    const { id, children } = node;
+    const items = children ? branches(children, id === 'visual') : menuSections(id).length
+      ? `<ul class="sections">${marker}${secLinks(id)}</ul>` : '';
+    return `<li class="ch${pages[id]?.soon ? ' soon' : ''}" data-c="${id}">${entry(node)}${items ? `<div class="fold">${items}</div>` : ''}</li>`;
+  }).join('')}</ul>`;
+}
+const tocHTML = () => `<div class="tree">${branches(roots)}</div>`;
+const navHTML = () => roots.map(node => {
+  const { id, children, label } = node, C = pages[id];
+  const items = children ? branches(children, id === 'visual') : menuSections(id).length ? `<ul class="sections">${secLinks(id)}</ul>` : '';
+  const toggle = items && !children ? `<button type="button" aria-expanded="false" aria-label="${label.en}"></button>` : C?.soon ? `<small>${T.ui.soon.en}</small>` : '';
+  const panel = id === 'home' ? '' : `<div class="sub"><div><p class="pt-t">${label.en}</p>${items || `<p class="pt-e">${(C.soon ? T.ui.empty : C.d).en}</p>`}</div></div>`;
+  return `<div class="g${C?.soon ? ' soon' : ''}" data-c="${id}"><div class="row">${entry(node)}${toggle}</div>${panel}</div>`;
+}).join('');
+let currentRoot;
+function previewRoot(id) {
+  updateTitle(roots.find(node => node.id === id) || paths.get(cur)[0]);
+}
+function updateTitle(root) {
+  if (root === currentRoot) return;
+  const word = $('#context'), next = root.label.en;
+  const direction = roots.indexOf(root) > roots.indexOf(currentRoot) ? 1 : -1;
+  $('.reel .leaving')?.remove();
+  word.getAnimations().forEach(animation => animation.cancel());
+  if (currentRoot && !still) {
+    const old = document.createElement('span');
+    old.className = 'leaving';
+    old.ariaHidden = 'true';
+    old.textContent = word.textContent;
+    word.before(old);
+    const timing = { duration: 380, easing: 'cubic-bezier(.22,.8,.2,1)' };
+    old.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * direction}%)` }], timing).onfinish = () => old.remove();
+    word.animate([{ transform: `translateY(${100 * direction}%)` }, { transform: 'translateY(0)' }], timing);
+  }
+  currentRoot = root;
+  word.textContent = next;
+  document.title = 'Brand ' + next;
+}
 function labels() {
   document.documentElement.lang = lang;
   $('#langname').textContent = t(T.ui.other);
   $('#open').ariaLabel = t(T.ui.menu); $('#close').ariaLabel = t(T.ui.close); $('#src').textContent = t(T.ui.src);
-  const C = T.chapters[cur]; $('#where').textContent = C ? t(C) : ''; document.title = C ? `${t(C)} | ${t(T.ui.root)}` : t(T.ui.root);
+  updateTitle(paths.get(cur)[0]);
 }
-// Side menu: only the current chapter can be expanded.
-const openCh = (l, o) => { if (!$('.sub', l)) return; l.classList.toggle('open', o); l.firstChild.setAttribute('aria-expanded', o); };
-function show(view) {
+function openCh(li, open) {
+  if (!$(':scope > .fold', li)) return;
+  li.classList.toggle('open', open);
+  li.lastElementChild.inert = !open;
+  li.firstChild.setAttribute('aria-expanded', open);
+}
+function reveal() {
+  const path = paths.get(cur);
+  $$('.sections [aria-current]').forEach(a => {
+    a.removeAttribute('aria-current');
+    a.classList.remove('on');
+  });
+  $$('#toc .ch, #nav .ch, #nav .g').forEach(li => {
+    const active = path.some(node => node.id === li.dataset.c);
+    li.classList.toggle('on', active);
+    openCh(li, active);
+    const link = $(':scope > a, :scope > .row > a', li);
+    if (link) li.dataset.c === cur ? link.setAttribute('aria-current','page') : link.removeAttribute('aria-current');
+  });
+}
+function show(view, first) {
   cur = view; const home = view === 'home';
   document.body.className = document.body.className.replace(/\b(home|inner)\b/g, '').trim() + (home ? ' home' : ' inner');
   $('main').innerHTML = viewHTML(view);
-  $$('.tree .ch').forEach(l => { const on = l.dataset.c === view; l.classList.toggle('on', on); openCh(l, on); on ? l.firstChild.setAttribute('aria-current', 'page') : l.firstChild.removeAttribute('aria-current'); });
-  $$('#nav .g').forEach(g => g.classList.toggle('on', g.dataset.c === view));
-  labels(); spy = $$('.sec'); wire(); mark();
+  if (first) $('main > .chapter').classList.add('intro');
+  articles = $$('main > [data-page]');
+  activate(view);
+  wire();
 }
 /* Changing the text language rewrites words in place. Nothing is rebuilt, so menus, sliders,
    open rows and the reading position stay exactly where they were. */
@@ -249,26 +411,49 @@ const into = (el, html) => { const d = document.createElement('template'); d.inn
 function setLang(l) {
   const hold = scrollY > 40 && $$('main .title,main .sec>*,.index li').find(e => e.getBoundingClientRect().bottom > 130), y = hold && hold.getBoundingClientRect().top;
   lang = l; try { localStorage.setItem('nil-text', l); } catch {}
-  labels(); into($('#toc'), tocHTML()); into($('#nav'), navHTML()); into($('main'), viewHTML(cur));
+  labels(); into($('main'), viewHTML(cur));
   if (hold && hold.isConnected) scrollBy({ top: hold.getBoundingClientRect().top - y, behavior: 'instant' });
   mark();
 }
 function mark() {
   document.body.classList.toggle('down', scrollY > 60);
+  if (articles.length > 1) {
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const visible = bottom ? articles.at(-1) : articles.findLast(a => a.getBoundingClientRect().top <= innerHeight * .25);
+    if (visible && visible.dataset.page !== cur) {
+      activate(visible.dataset.page);
+      history.replaceState(null, '', '#' + cur);
+    }
+  }
   if (!spy.length) return;
   let i = 0; spy.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .42) i = k; });
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 40) i = spy.length - 1;
-  const sub = $('.tree .ch.on .sub'), as = $$('a', sub); if (!as[i] || as[i].classList.contains('on')) return;
-  as.forEach((a, k) => a.classList.toggle('on', k === i)); $('.mark', sub).style.setProperty('--i', i);
+  for (const sub of $$('.on > .fold > .sections, .g.on > .sub > div > .sections')) {
+    const links = $$('a', sub);
+    if (links[i]?.classList.contains('on')) continue;
+    links.forEach((a,k) => {
+      a.classList.toggle('on', k === i);
+      k === i ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current');
+    });
+    $('.mark', sub)?.style.setProperty('--i', i);
+  }
 }
 function route(first) {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'home';
   const legacyElement = new Map([['element-worlds','element-light'],['element-role','element-origin'],['element-recognition','element-uses'],['element-essence','element-rules'],['element-path','element-rules']]);
-  const h = legacyElement.get(hash) || (['skills-chatgpt', 'skills-claude'].includes(hash) ? 'skills' : hash), isSec = h in T.sec, view = isSec ? h.split('-')[0] : (h in T.chapters ? h : 'home');
-  const fresh = view !== cur; if (fresh) show(view);
+  const h = legacyElement.get(hash) || (['skills-chatgpt', 'skills-claude'].includes(hash) ? 'skills' : hash), isSec = Object.hasOwn(T.sec, h), view = isSec ? h.split('-')[0] : (paths.has(h) ? h : 'home');
+  const fresh = !articles.some(a => a.dataset.page === view);
+  const samePage = view === cur;
+  if (fresh) show(view, first);
+  else activate(view);
   closeMenu();
-  if (isSec) { const go = b => document.getElementById(h)?.scrollIntoView({ behavior: b }); fresh ? (go('auto'), setTimeout(() => go('auto'), 350)) : go(matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'); }
-  else if (!first || fresh) scrollTo(0, 0);
+  if (isSec) {
+    document.getElementById(h)?.scrollIntoView({ behavior: !samePage || still ? 'instant' : 'smooth' });
+  } else {
+    const article = articles.find(a => a.dataset.page === view);
+    scrollTo({ top: article ? article.getBoundingClientRect().top + scrollY : 0, behavior: 'instant' });
+  }
+  mark();
 }
 
 /* ---------- behaviour ---------- */
@@ -290,7 +475,7 @@ function wire() {
     const mv = e => { const r = c.getBoundingClientRect(); c._run = 0; setX(c, Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1)); };
     inp.addEventListener('pointerdown', e => { mv(e); const m = ev => mv(ev), u = () => { removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); }; addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u); }); });
   $$('[data-see]').forEach(e => seen.observe(e));
-  $$('.index a').forEach(a => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => $$('.peek>div').forEach(p => p.classList.toggle('on', p.dataset.c === a.dataset.c)))));
+  $$('.index [data-c]').forEach(a => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => $$('.peek>div').forEach(p => p.classList.toggle('on', p.dataset.c === (pages[a.dataset.c] ? a.dataset.c : $('a', a.parentElement)?.dataset.c))))));
 }
 const press = b => $$('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b));
 let toastT; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 1800); };
@@ -298,8 +483,31 @@ const copy = async (s, el) => { try { await navigator.clipboard.writeText(s); if
 
 document.addEventListener('click', async e => {
   const q = s => e.target.closest(s); let b;
-  if (b = q('.tree .ch.on>a[aria-expanded]')) { e.preventDefault(); return openCh(b.parentElement, !b.parentElement.classList.contains('open')); }
-  if ((b = q('a[href^="#"]')) && b.getAttribute('href') === location.hash) { e.preventDefault(); return route(); }
+  if (b = q('.index button[aria-controls]')) {
+    const expand = b.getAttribute('aria-expanded') !== 'true';
+    const rootButton = b.closest('.index > ul > li').firstElementChild;
+    previewRoot(expand || b !== rootButton ? rootButton.dataset.c : null);
+    for (const button of $$(':scope > li > button', b.parentElement.parentElement)) {
+      const open = button === b && expand;
+      button.setAttribute('aria-expanded', open);
+      button.nextElementSibling.hidden = !open;
+    }
+    return;
+  }
+  if (b = q('.ch > .branch, .ch.on > a[aria-expanded]')) {
+    e.preventDefault();
+    const li = b.parentElement, expand = !li.classList.contains('open');
+    const root = li.closest('.tree > ul > li');
+    if (root) previewRoot(expand || li !== root ? root.dataset.c : null);
+    for (const sibling of li.parentElement.children) openCh(sibling, sibling === li && expand);
+    return;
+  }
+  // Navigate once, before the browser can jump to the fragment on its own.
+  if ((b = q('a[href^="#"]')) && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !b.target && !b.hasAttribute('download')) {
+    e.preventDefault();
+    if (b.hash !== location.hash) history.pushState(null, '', b.href);
+    return route();
+  }
   if (b = q('[data-copy]')) return copy(b.dataset.copy, b);
   if (b = q('[data-copysvg]')) { const r = await fetch(b.dataset.copysvg).catch(() => 0); return r ? copy(await r.text()) : toast(t(T.ui.failed)); }
   if (b = q('[data-w]')) { press(b); return $('.w', b.closest('[data-spec]')).style.fontWeight = b.dataset.w; }
@@ -307,7 +515,13 @@ document.addEventListener('click', async e => {
   if (b = q('[data-logobg] button')) { press(b); const s = b.closest('section'), v = b.dataset.v; $$('.layer', s).forEach(l => l.classList.toggle('on', l.dataset.l === v)); const a = $('.colorstage>svg', s); a.outerHTML = lockup('fa', v === 'c' ? '#fff' : '#95c83d').replace('<svg ', `<svg style="color:${v === 'w' ? '#000' : '#fff'}" `); return; }
   if (b = q('[data-inv] button')) { press(b); return $('.subs', b.closest('section')).className = 'subs ' + b.dataset.v; }
   if (b = q('[data-pics] button')) { press(b); return $('.pics', b.closest('section')).className = 'pics ' + b.dataset.v; }
-  if (b = q('#nav .row button')) return openG(b.getAttribute('aria-expanded') === 'true' ? null : b.closest('.g'));
+  if (b = q('#nav .row button')) {
+    clearTimeout(aim);
+    const group = b.closest('.g');
+    const toggle = group !== hovered || !e.detail;
+    hovered = null;
+    return openG(toggle && group.classList.contains('open') ? null : group);
+  }
   if (b = q('[data-save]')) return save([b.dataset.save]);
   if (b = q('[data-zip]')) return save(ZIPS[b.dataset.zip](), b);
 });
@@ -335,14 +549,28 @@ async function save(list, btn) {
 
 /* menu */
 const menu = $('#menu'), wide = matchMedia('(min-width:901px)');
-const openG = g => $$('#nav .g').forEach(x => { const o = x === g; x.classList.toggle('open', o); $('button', x)?.setAttribute('aria-expanded', o); });
-const openMenu = () => { openG($(`#nav .g[data-c="${cur}"]`) || (wide.matches ? $('#nav .g[data-c]') : null)); menu.classList.add('open'); $('#close').focus(); if (!wide.matches) $('#nav .g.open')?.scrollIntoView({ block: 'center' }); };
-function closeMenu() { if (menu.classList.contains('open')) { menu.classList.remove('open'); $('#open').focus({ preventScroll: true }); } }
+function openG(g) {
+  previewRoot(g?.dataset.c);
+  $$('#nav .g').forEach(x => {
+    const open = x === g;
+    x.classList.toggle('open', open);
+    $('.row button', x)?.setAttribute('aria-expanded', open);
+    const panel = $('.sub', x);
+    if (panel) panel.inert = !open;
+  });
+}
+const openMenu = () => {
+  reveal(); mark();
+  openG(cur === 'home' ? (wide.matches ? $('#nav .g:not([data-c="home"])') : null) : $('#nav .g.on'));
+  menu.classList.add('open'); $('#close').focus();
+  if (!wide.matches) $('#nav .g.open')?.scrollIntoView({ block: 'center' });
+};
+function closeMenu() { if (menu.classList.contains('open')) { clearTimeout(aim); previewRoot(null); menu.classList.remove('open'); $('#open').focus({ preventScroll: true }); } }
 $('#open').onclick = openMenu; $('#close').onclick = closeMenu; $('.veil').onclick = closeMenu;
 addEventListener('keydown', e => e.key === 'Escape' && closeMenu());
-let aim; const overRow = e => wide.matches && e.target.closest('.g[data-c] .row')?.parentElement;
-$('#nav').addEventListener('mouseover', e => { clearTimeout(aim); const g = overRow(e); if (g) aim = setTimeout(openG, 110, g); }); // short pause, so crossing other rows on the way to the sections is fine
-$('#nav').addEventListener('focusin', e => { const g = overRow(e); if (g) openG(g); });
+let aim, hovered; const overRow = e => wide.matches && e.target.closest('.g:not([data-c=home]) .row')?.parentElement;
+$('#nav').addEventListener('mouseover', e => { clearTimeout(aim); const g = overRow(e); hovered = null; if (g && !g.classList.contains('open')) aim = setTimeout(() => { hovered = g; openG(g); }, 110); }); // short pause, so crossing other rows on the way to the sections is fine
+$('#nav').addEventListener('focusin', e => { const g = overRow(e); if (g && e.target.matches('a:focus-visible')) openG(g); });
 
 const soft = f => document.startViewTransition && !still ? document.startViewTransition(f) : f();
 $('#lang').onclick = () => soft(() => setLang(lang === 'fa' ? 'en' : 'fa'));
@@ -351,7 +579,11 @@ const warm = () => ['Yekan', 'Mark'].forEach(f => [400, 500, 600, 700, 800, 900]
 (window.requestIdleCallback || setTimeout)(warm);
 $('.head .logo').innerHTML = logo('fa');
 addEventListener('scroll', mark, { passive: true }); addEventListener('hashchange', () => route());
-$('#toc').innerHTML = tocHTML(); $$('.tree .ch').forEach(l => openCh(l, false));
-// one row height for good, small enough that the longest chapter fits when it is open
-$('#toc').style.setProperty('--n', order.length + .86 * Math.max(...order.map(c => secsOf(c).length))); $('#nav').innerHTML = navHTML(); route(true);
+$('#toc').innerHTML = tocHTML();
+const markerObserver = new ResizeObserver(positionVisualMarker);
+$$('#toc [data-c="visual"] .ch').forEach(row => markerObserver.observe(row));
+const rows = nodes => nodes.length + Math.max(...nodes.map(n => n.children ? rows(n.children) : .86 * menuSections(n.id).length));
+$('#toc').style.setProperty('--n', rows(roots));
+$('#nav').innerHTML = navHTML();
+route(true);
 }

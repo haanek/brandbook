@@ -200,18 +200,7 @@
 <use xlink:href="#glyph-1-5" x="824.164494" y="652.2905"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-1-6" x="852.188167" y="652.2905"/>
-<use xlink:href="#glyph-1-7" x="890.713518" y="652.2905"/>
-<use xlink:href="#glyph-1-8" x="906.9684" y="652.2905"/>
-<use xlink:href="#glyph-1-9" x="923.223283" y="652.2905"/>
-</g>
-<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-1-1" x="937.462304" y="652.2905"/>
-</g>
-<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-1-10" x="966.420313" y="652.2905"/>
-<use xlink:href="#glyph-1-11" x="1002.257849" y="652.2905"/>
-<use xlink:href="#glyph-1-0" x="1035.023596" y="652.2905"/>
+<text x="852.188167" y="652.2905" font-family="Arial,sans-serif" font-size="63" textLength="250" lengthAdjust="spacingAndGlyphs">nilcard.ir</text>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 <use xlink:href="#glyph-2-0" x="41.3857" y="113.4846"/>

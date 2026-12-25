@@ -1,4 +1,4 @@
-# المان نیل | NIL brand element
+# نماد نیل | NIL brand element
 
 ## element-origin · باهم‌بودن / Togetherness
 
@@ -54,7 +54,7 @@ What shape could reflection take in the tangible world? Consider a mirror and wh
 
 ## element-mirror · آینه / Mirror
 
-آینه را به‌عنوان المان اصلی نیل انتخاب کرده‌ایم. آینه صورت مادی بازتاب است. بخشی از جهان آدم‌ها را پیش چشم خودشان می‌آورد و با حضور هر آدم، تصویر تازه‌ای می‌سازد.
+آینه را به‌عنوان نماد اصلی نیل انتخاب کرده‌ایم. آینه صورت مادی بازتاب است. بخشی از جهان آدم‌ها را پیش چشم خودشان می‌آورد و با حضور هر آدم، تصویر تازه‌ای می‌سازد.
 
 We chose the mirror as NIL’s primary brand element. It gives reflection a physical form, showing people part of their own world and changing with each person who steps into view.
 
@@ -144,7 +144,7 @@ Know why you are using the mirror in each encounter. You may want to express an 
 
 ### جهان آدم‌ها در مرکز تصویر / People’s worlds at the center
 
-در آینه‌ی نیل، بیش از آنکه بخواهیم خود نیل را به نمایش بگذاریم، به دنبال پیش چشم آوردن آدم‌ها، روابط و جهان‌هایشان هستیم.
+در آینهٔ نیل، بیش از آنکه بخواهیم خود نیل را به نمایش بگذاریم، به دنبال پیش چشم آوردن آدم‌ها، روابط و جهان‌هایشان هستیم.
 
 In NIL’s mirror, we want people to see themselves, their relationships and their worlds. Showing NIL itself takes second place.
 

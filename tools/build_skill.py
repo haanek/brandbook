@@ -36,7 +36,7 @@ for key, value in data['sec'].items():
 
 # Keep each analogy paired and exclude interface-only drag/reset labels.
 mirror = data['mirror']
-element = ['# المان نیل | NIL brand element']
+element = ['# نماد نیل | NIL brand element']
 for key, value in data['sec'].items():
     if not key.startswith('element-'):
         continue

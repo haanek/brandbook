@@ -9,12 +9,21 @@ ui: {
   drag:{fa:'برای دیدن خطوط ساخت بکشید',en:'Drag to see the construction lines'},
   action:{fa:'در عمل',en:'In practice'}, failed:{fa:'ذخیره نشد. دوباره امتحان کنید.',en:'Not saved. Try again.'}
 },
-home:{ title:{fa:'برندبوک<br>نیل',en:'NIL<br>Brandbook'}, p:{fa:'مرجع هویت نیل: پلتفرم برند، لوگو، رنگ، تایپوگرافی، پترن، پیکتوگرام، عکاسی و اوراق اداری.',en:'The reference for NIL’s identity: brand platform, logo, color, typography, pattern, pictograms, photography and stationery.'} },
+home:{ title:{fa:'برندبوک<br>نیل',en:'NIL<br>Brandbook' } },
+// Last section-specific edit in Tehran (YYYY-MM-DD).
+updated: {
+  brand: '2026-12-19', architecture: '2026-12-26', subbrand: '2026-12-26',
+  guardrails: '2026-12-26', verbal: '2026-12-19', logo: '2026-12-26',
+  color: '2026-12-26', typography: '2026-12-26', pattern: '2026-12-26',
+  icon: '2026-12-26', photography: '2026-12-26', element: '2026-12-26',
+  stationery: '2026-12-26', product: '2026-12-26', skills: '2026-12-26',
+  download: '2026-12-19'
+},
 // Order here is the order everywhere: menu and contents. soon:1 marks a chapter with no content yet.
 chapters: {
   brand:{fa:'پلتفرم برند',en:'Brand platform',d:{fa:'جهان‌بینی، هدف، ارزش‌ها و شخصیت',en:'Worldview, purpose, values, personality'}},
   verbal:{fa:'هویت کلامی',en:'Verbal identity',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
-  element:{fa:'المان',en:'Element',d:{fa:'از ارزش باهم‌بودن تا آینه',en:'From togetherness to the mirror'}},
+  element:{fa:'نماد',en:'Element',d:{fa:'از ارزش باهم‌بودن تا آینه',en:'From togetherness to the mirror'}},
   logo:{fa:'لوگو',en:'Logo',d:{fa:'نشان، لوگوتایپ، حریم و کاربرد نادرست',en:'Sign, logotypes, clear space, misuse'}},
   color:{fa:'رنگ',en:'Color',d:{fa:'پالت و نسبت استفاده',en:'Palette and proportion'}},
   typography:{fa:'تایپوگرافی',en:'Typography',d:{fa:'یکان‌بخ، مارک پرو و پیدا',en:'YekanBakh, Mark Pro and Peyda'}},
@@ -66,7 +75,7 @@ mirror:{
   ],
   rules:[
     [{"fa": "معنا پیش از فرم", "en": "Meaning before form"}, {"fa": "در هر مواجهه با آینه باید بدانیم چرا آن را به کار می‌بریم. ممکن است بخواهیم معنایی از بازتاب را بیان کنیم یا صرفاً پیوند آینه و نیل را در ذهن آدم‌ها تقویت کنیم. جذابیت بصری به‌تنهایی دلیل کافی برای استفاده از آن نیست.", "en": "Know why you are using the mirror in each encounter. You may want to express an aspect of reflection or simply strengthen the association between the mirror and NIL in people’s minds. Visual appeal alone is insufficient."}],
-    [{"fa": "جهان آدم‌ها در مرکز تصویر", "en": "People’s worlds at the center"}, {"fa": "در آینه‌ی نیل، بیش از آنکه بخواهیم خود نیل را به نمایش بگذاریم، به دنبال پیش چشم آوردن آدم‌ها، روابط و جهان‌هایشان هستیم.", "en": "In NIL’s mirror, we want people to see themselves, their relationships and their worlds. Showing NIL itself takes second place."}],
+    [{"fa": "جهان آدم‌ها در مرکز تصویر", "en": "People’s worlds at the center"}, {"fa": "در آینهٔ نیل، بیش از آنکه بخواهیم خود نیل را به نمایش بگذاریم، به دنبال پیش چشم آوردن آدم‌ها، روابط و جهان‌هایشان هستیم.", "en": "In NIL’s mirror, we want people to see themselves, their relationships and their worlds. Showing NIL itself takes second place."}],
     [{"fa": "تأکید بر «ما»، نه صرفاً «من»", "en": "Emphasize “us” as well as “me”"}, {"fa": "آدم‌ها اغلب برای دیدن خودشان به سراغ آینه می‌روند. می‌خواهیم در نیل وجه دیگری از این تجربه را پررنگ کنیم: دیدن خود در کنار دیگران و در نسبت با جهان‌هایی که به آن‌ها تعلق داریم.", "en": "People often look in a mirror to see themselves. At NIL we want to bring out another side of that experience, seeing ourselves alongside others and in relation to the worlds we belong to."}],
     [{"fa": "استمرار بدون یکنواختی", "en": "Consistency without uniformity"}, {"fa": "باید در کاربردهای متفاوت آینه، مختصات مشترکی وجود داشته باشد که آدم‌ها بتوانند آن را به نیل نسبت دهند. در عین حال، این مختصات نباید آن‌قدر محدودکننده باشند که امکان حضور آینه در جهان‌های متفاوت را از ما بگیرند.", "en": "Different uses of the mirror should share enough recognizable features for people to associate them with NIL. Those features should leave room for the mirror to belong in many different worlds."}],
     [{"fa": "اقتدار آرام", "en": "Calm authority"}, {"fa": "در استفاده از آینه باید به شخصیت کیمیاگر خردمند نیل وفادار بمانیم. آنچه به دنبالش هستیم کیفیت و سادگی‌ست، نه زرق‌وبرق یا نمایش تجمل.", "en": "Stay true to NIL’s wise alchemist when using the mirror. Choose quality and simplicity over glitter and displays of luxury."}],
@@ -116,7 +125,7 @@ sec: {
   // icon
   'element-origin':{"t": {"fa": "باهم‌بودن", "en": "Togetherness"}, "p": {"fa": ["جهان نیل از جهان آدم‌ها آغاز می‌شود. برای شکل‌دادن به یک «ما» کافی‌ست بخشی از جهانمان را با هم شریک باشیم. از این باهم‌بودن قدرتی شکل می‌گیرد که همیشه به چشممان نمی‌آید. در نیل می‌کوشیم حاصل این قدرت، گاهی در شرایط بهتر یک خرید و گاهی در دسترسی به تجربه‌ای تازه، به خود آدم‌ها برگردد تا تعلقشان به جهان‌هایشان عمیق‌تر شود. نیل ارزش باهم‌بودن را به خود آدم‌ها بازتاب می‌دهد."], "en": ["NIL begins with the worlds people inhabit. Sharing part of our world is enough to form an “us”. Together we gain a strength we may never notice. NIL helps that strength return to people through better terms on a purchase or access to a new experience, deepening their sense of belonging. NIL reflects the value of being together back to the people who create it."]}},
   'element-light':{"t": {"fa": "بازتاب", "en": "Reflection"}, "p": {"fa": ["بازتاب چه شکل دیدنی و ملموسی می‌تواند داشته باشد؟ به آینه و اتفاقی که در برخورد نور با آن می‌افتد نگاه کنیم. این شباهت‌ها استعاره‌هایی برای فهم نقش نیل‌اند."], "en": ["What shape could reflection take in the tangible world? Consider a mirror and what happens when light meets it. These parallels offer a metaphor for NIL’s role."]}},
-  'element-mirror':{"t": {"fa": "آینه", "en": "Mirror"}, "p": {"fa": ["آینه را به‌عنوان المان اصلی نیل انتخاب کرده‌ایم. آینه صورت مادی بازتاب است. بخشی از جهان آدم‌ها را پیش چشم خودشان می‌آورد و با حضور هر آدم، تصویر تازه‌ای می‌سازد."], "en": ["We chose the mirror as NIL’s primary brand element. It gives reflection a physical form, showing people part of their own world and changing with each person who steps into view."]}},
+  'element-mirror':{"t": {"fa": "آینه", "en": "Mirror"}, "p": {"fa": ["آینه را به‌عنوان نماد اصلی نیل انتخاب کرده‌ایم. آینه صورت مادی بازتاب است. بخشی از جهان آدم‌ها را پیش چشم خودشان می‌آورد و با حضور هر آدم، تصویر تازه‌ای می‌سازد."], "en": ["We chose the mirror as NIL’s primary brand element. It gives reflection a physical form, showing people part of their own world and changing with each person who steps into view."]}},
   'element-uses':{"t": {"fa": "کاربردها", "en": "Applications"}, "p": {"fa": ["می‌خواهیم آدم‌ها با دیدن آینه به یاد نیل بیفتند. ابتدا آینه را کنار نام و نشان نیل می‌آوریم. پیش از استفادهٔ مستقل از آن، می‌سنجیم چند نفر این پیوند را می‌شناسند و چقدر آن را مختص نیل می‌دانند."], "en": ["We want the mirror to bring NIL to mind. Start by pairing it with the NIL name and sign. Before using it alone, measure how many people recognize the connection and how uniquely they associate it with NIL."]}},
   'element-rules':{"t": {"fa": "اصول", "en": "Principles"}},
   'icon-base':{t:{fa:'گرید و عناصر پایه',en:'Grid and base elements'},p:{fa:['پیکتوگرام‌ها روی گرید ۲۴ پیکسلی طراحی می‌شوند و عناصرشان از برش‌های لوگوتایپ گرفته شده است.'],en:['Pictograms are drawn on a 24px grid, and their elements are cut from the logotype.']}},
@@ -204,4 +213,98 @@ cap:{
   cardT:['نام و نام خانوادگی','سمت','ایمیل','شمارهٔ تماس'],
   zip:{fa:'دانلود همهٔ فایل‌ها (ZIP)',en:'Download all files (ZIP)'},copy:{fa:'کپی SVG',en:'Copy SVG'},fam:{fa:'دانلود خانوادهٔ کامل (ZIP)',en:'Download the family (ZIP)'},bc:{fa:'کارت ویزیت',en:'Business card'},lh:{fa:'سربرگ',en:'Letterhead'}
 }
+};
+
+// Guardrails — short English labels are used in navigation.
+window.T.guardrails = {
+  introEn: [
+    'NIL’s guardrails set the boundaries for decisions, design and execution across all brand activities. They help teams make decisions independently while keeping NIL on its strategic course in different situations.',
+    'NIL has 12 guardrails across four areas. They apply to every decision about the NIL brand and experience, across all disciplines and touchpoints.'
+  ],
+  intro: [
+    'مرزهای نیل در تصمیم‌گیری، طراحی و اجرای فعالیت‌های مرتبط با برند باید رعایت شوند. هدف از تعریف این قواعد، حفظ جهت‌گیری استراتژیک نیل در موقعیت‌های مختلف و فراهم‌کردن امکان تصمیم‌گیری مستقل برای تیم‌هاست.',
+    'نیل دارای ۱۲ مرز در چهار حوزه است. این مرزها محدود به حوزهٔ تخصصی یا نقطهٔ تماس خاصی نیستند و در تمامی تصمیم‌های مرتبط با برند و تجربهٔ نیل اعتبار دارند.'
+  ],
+  areas: [
+    {
+      id: 'guardrails-growth', t: { fa: 'جذب و توسعهٔ کامیونیتی', en: 'Community growth' },
+      headingEn: 'Bringing people into NIL and growing communities',
+      rulesEn: [
+        ['We only bring people into NIL through a community.',
+         'Everyone who joins NIL does so through a community. We never use channels, campaigns or mechanisms that bring people in independently of a community.'],
+        ['We never create artificial communities to attract users.',
+         'We never create a community in name only to bring in people who do not belong to one. A community forms around a world people share. Joining NIL or using its services cannot, on its own, give people that shared world.'],
+        ['We never turn the Rahbar into a marketer for NIL.',
+         'We do not ask Rahbars to sell NIL’s services or make them responsible for acquiring customers. Leading a community is different from marketing NIL. Growth in the number of Hamrahs should never be the sole measure of a Rahbar’s success.']
+      ],
+      rules: [
+        ['خارج از کامیونیتی کاربر جذب نمی‌کنیم.',
+         'نیل به هیچ عنوان جذب کاربر خارج از ساختار کامیونیتی ندارد. بنابراین از کانال‌ها، کمپین‌ها و سازوکارهایی که به جذب کاربر مستقل از کامیونیتی منجر می‌شوند، استفاده نمی‌کنیم.'],
+        ['برای جذب کاربر، کامیونیتی صوری ایجاد نمی‌کنیم.',
+         'برای جذب افرادی که کامیونیتی ندارند، کامیونیتی صوری ایجاد نمی‌کنیم. وجود یک جهان مشترک میان آدم‌ها، مبنای شکل‌گیری کامیونیتی است و عضویت در نیل یا بهره‌مندی از خدمات آن، به‌تنهایی نمی‌تواند چنین مبنایی باشد.'],
+        ['راهبر را به بازاریاب نیل تبدیل نمی‌کنیم.',
+         'راهبر را به فروشندهٔ خدمات نیل یا مسئول جذب مشتری برای نیل تبدیل نمی‌کنیم. راهبری کامیونیتی با بازاریابی برای نیل متفاوت است و افزایش تعداد همراهان نباید به‌تنهایی معیار موفقیت یک راهبر باشد.']
+      ]
+    },
+    {
+      id: 'guardrails-positioning', t: { fa: 'جایگاه و تداعی‌های برند', en: 'Positioning' },
+      headingEn: 'Brand positioning and associations',
+      rulesEn: [
+        ['We avoid the concepts and practices of network marketing.',
+         'When naming, telling stories, communicating, designing experiences or creating incentives, we steer clear of concepts and practices that bring NIL closer to network marketing. This rule goes beyond word choice. It covers every decision that could create that association.'],
+        ['We never position NIL as a social or charitable institution.',
+         'We do not present NIL as a non-governmental organization, a charity, a social initiative or a corporate social responsibility project. NIL’s community focus and the value it creates for people and communities should never give that impression of the business.'],
+        ['We never reduce NIL to financial benefits.',
+         'We never reduce NIL to cashback, discounts, a financial management tool or a collection of financial benefits. These services are part of NIL’s value proposition. They should never be the sole basis for how we introduce and position NIL or how people perceive it.']
+      ],
+      rules: [
+        ['از مفاهیم و روش‌های بازاریابی شبکه‌ای استفاده نمی‌کنیم.',
+         'در نام‌گذاری، روایت، ارتباطات، طراحی تجربه و تعریف سازوکارهای تشویقی، از مفاهیم و روش‌هایی که نیل را به بازاریابی شبکه‌ای (Network Marketing) نزدیک می‌کنند، فاصله می‌گیریم. این قاعده صرفاً به انتخاب واژگان محدود نمی‌شود و شامل تمامی تصمیم‌هایی است که می‌توانند چنین تداعی‌ای از نیل ایجاد کنند.'],
+        ['نیل را در جایگاه یک نهاد اجتماعی یا خیرخواهانه قرار نمی‌دهیم.',
+         'نیل را در جایگاه یک سازمان مردم‌نهاد، نهاد خیرخواهانه، فعالیت اجتماعی یا پروژهٔ مسئولیت اجتماعی بازنمایی نمی‌کنیم. ماهیت کامیونیتی‌محور نیل و ارزشی که برای آدم‌ها و کامیونیتی‌ها ایجاد می‌کند، نباید به شکل‌گیری چنین برداشتی از ماهیت کسب‌وکار نیل منجر شود.'],
+        ['نیل را به مزایای مالی تقلیل نمی‌دهیم.',
+         'نیل را به برگشت پول، تخفیف، ابزار مدیریت مالی یا مجموعه‌ای از مزایای مالی تقلیل نمی‌دهیم. این خدمات بخشی از ارزش پیشنهادی نیل هستند و نباید به‌تنهایی مبنای معرفی، جایگاه‌سازی و شکل‌گیری ادراک مخاطب از نیل قرار گیرند.']
+      ]
+    },
+    {
+      id: 'guardrails-narrative', t: { fa: 'روایت و ارتباطات', en: 'Communication' },
+      headingEn: 'Narrative and communication',
+      rulesEn: [
+        ['We begin the story with the community, not financial services.',
+         'NIL’s story begins with the world people share and the inherent value of being together. It then turns to the financial potential within the community and the value that comes from putting that potential to work. We never reverse this sequence. We do not start with an individual’s financial needs and encourage them to gather others to gain access to financial services. We start with the community they already belong to and the additional value NIL can create for it.'],
+        ['We never present NIL as the creator of human connections.',
+         'We do not present NIL as a solution to loneliness, a way to find new friends or a means of creating a sense of belonging. NIL begins with the relationships and shared worlds that already exist among people. NIL builds on those relationships to strengthen their potential and value. It does not create them.'],
+        ['We keep communities at the center of attention, not ourselves.',
+         'NIL’s visual and verbal identity is deliberately understated and restrained so that people can see and understand each community on its own terms. In NIL’s design, communications and experiences, we must never let a prominent or showy brand presence draw attention away from people and communities. NIL is not the hero of the story. It should never be seen or heard more than the communities it stands alongside. In communications and marketing, we generate attention and media coverage through Rahbars, communities and what happens in their worlds. We avoid making noise about ourselves.']
+      ],
+      rules: [
+        ['روایت را از کامیونیتی آغاز می‌کنیم، نه از خدمات مالی.',
+         'روایت نیل از جهان مشترک آدم‌ها و ارزش ذاتی باهم‌بودن آغاز می‌شود و به ظرفیت مالی موجود در کامیونیتی و ارزشی که از به جریان افتادن این ظرفیت ایجاد می‌شود، می‌رسد. این مسیر را معکوس نمی‌کنیم. نقطهٔ آغاز روایت نیل، نیاز مالی فرد و ترغیب او به گردهم‌آوردن دیگران برای بهره‌مندی از خدمات مالی نیست؛ بلکه کامیونیتی‌ای است که فرد در آن حضور دارد و ارزش بیشتری که نیل می‌تواند برای آن کامیونیتی ایجاد کند.'],
+        ['نیل را به‌عنوان سازندهٔ روابط انسانی معرفی نمی‌کنیم.',
+         'نیل را به‌عنوان راه‌حلی برای تنهایی، پیداکردن دوستان جدید یا ایجاد حس تعلق معرفی نمی‌کنیم. نقطهٔ آغاز نیل، روابط و جهان‌های مشترکی است که میان آدم‌ها وجود دارند. نیل در امتداد این روابط و برای تقویت ظرفیت و ارزش آن‌ها عمل می‌کند، نه به‌عنوان منشأ شکل‌گیری آن‌ها.'],
+        ['کامیونیتی‌ها را در مرکز توجه قرار می‌دهیم، نه خودمان را.',
+         'هویت بصری و کلامی نیل عامدانه حضوری کم‌رنگ و کنترل‌شده دارد تا ظرف مناسبی برای دیده‌شدن و فهمیده‌شدن هر کامیونیتی با مختصات یکتای خودش باشد. در طراحی، ارتباطات و تجربه‌های نیل، نباید با حضور پررنگ و خودنمایی برند، توجه را از آدم‌ها و کامیونیتی‌ها به نیل معطوف کنیم. نیل قهرمان روایت نیست و قرار نیست بیش از کامیونیتی‌هایی که در کنارشان قرار دارد، دیده و شنیده شود. در فعالیت‌های ارتباطی و بازاریابی نیز توجه و جریان رسانه‌ای را از طریق راهبران، کامیونیتی‌ها و آنچه در جهان آن‌ها اتفاق می‌افتد، ایجاد می‌کنیم؛ نه از طریق هیاهوی مستقیم و خودمحور برند.']
+      ]
+    },
+    {
+      id: 'guardrails-relationships', t: { fa: 'مناسبات راهبر، همراه و کامیونیتی', en: 'Relationships' },
+      headingEn: 'The Rahbar, the Hamrah and the community',
+      rulesEn: [
+        ['We never bypass the Rahbar, the Hamrah or the community.',
+         'When designing NIL’s services, communications, partnerships and experiences, we never bypass the Rahbar, the Hamrah or the community. Our decisions and the way we put them into practice must never eliminate or weaken the role any of them plays in the relationship between NIL and its communities.'],
+        ['We never create a hierarchy or class divide between Rahbars and Hamrahs.',
+         'The relationship between a Rahbar and a Hamrah is one of guidance and companionship, not of a boss and a subordinate. Taking on more leadership and responsibility may give a Rahbar access to more resources and benefits. In the design of NIL’s services, communications and experiences, this distinction must never suggest that a Rahbar has greater personal worth or higher social standing than a Hamrah.'],
+        ['We protect the independence of communities.',
+         'NIL does not decide a community’s identity, what it does, how its members communicate or how they live. We design NIL’s services and experiences around each community’s shared world and distinctive qualities. Communities should never have to change their identity or relationships to use NIL’s services.']
+      ],
+      rules: [
+        ['راهبر، همراه و کامیونیتی را دور نمی‌زنیم.',
+         'در طراحی خدمات، ارتباطات، همکاری‌ها و تجربه‌های نیل، راهبر، همراه یا کامیونیتی را دور نمی‌زنیم. تصمیم‌ها و سازوکارهای اجرایی نباید به حذف یا تضعیف نقش هیچ‌یک از آن‌ها در مناسباتی که میان نیل و کامیونیتی‌ها تعریف شده است، منجر شوند.'],
+        ['میان راهبر و همراه مناسبات سلسله‌مراتبی و طبقاتی ایجاد نمی‌کنیم.',
+         'نسبت راهبر و همراه، نسبت راهبری و همراهی است، نه رئیس و مرئوسی. راهبری بیشتر و پذیرش مسئولیت‌های بیشتر می‌تواند به برخورداری راهبر از امکانات و مزایای بیشتری منجر شود، اما این تمایز نباید در طراحی خدمات، ارتباطات و تجربهٔ نیل به القای برتری فردی یا اجتماعی راهبر نسبت به همراهان بینجامد.'],
+        ['استقلال کامیونیتی‌ها را حفظ می‌کنیم.',
+         'نیل برای کامیونیتی‌ها هویت، موضوع فعالیت، شیوهٔ ارتباط یا سبک زندگی تعیین نمی‌کند. خدمات و تجربه‌های نیل باید در نسبت با جهان مشترک و مختصات هر کامیونیتی تعریف شوند، نه اینکه کامیونیتی‌ها برای بهره‌مندی از خدمات نیل ناگزیر به تغییر هویت و مناسبات خود شوند.']
+      ]
+    }
+  ]
 };
