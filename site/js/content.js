@@ -12,8 +12,8 @@ ui: {
 home:{ title:{fa:'برندبوک<br>نیل',en:'NIL<br>Brandbook' } },
 // Last section-specific edit in Tehran (YYYY-MM-DD).
 updated: {
-  brand: '2026-12-19', architecture: '2026-12-26', subbrand: '2026-12-26',
-  guardrails: '2026-12-26', verbal: '2026-12-19', logo: '2026-12-26',
+  brand: '2026-12-29', architecture: '2026-12-26', subbrand: '2026-12-26',
+  guardrails: '2026-12-26', verbal: '2026-12-29', logo: '2026-12-26',
   color: '2026-12-26', typography: '2026-12-26', pattern: '2026-12-26',
   icon: '2026-12-26', photography: '2026-12-26', element: '2026-12-26',
   stationery: '2026-12-26', product: '2026-12-26', skills: '2026-12-26',
@@ -22,7 +22,7 @@ updated: {
 // Order here is the order everywhere: menu and contents. soon:1 marks a chapter with no content yet.
 chapters: {
   brand:{fa:'پلتفرم برند',en:'Brand platform',d:{fa:'جهان‌بینی، هدف، ارزش‌ها و شخصیت',en:'Worldview, purpose, values, personality'}},
-  verbal:{fa:'هویت کلامی',en:'Verbal identity',soon:1,d:{fa:'به‌زودی',en:'Coming soon'}},
+  verbal:{fa:'هویت کلامی',en:'Verbal identity',d:{fa:'راهنمای هویت کلامی | نسخهٔ ۱',en:'Verbal identity guide | Version 1'}},
   element:{fa:'نماد',en:'Element',d:{fa:'از ارزش باهم‌بودن تا آینه',en:'From togetherness to the mirror'}},
   logo:{fa:'لوگو',en:'Logo',d:{fa:'نشان، لوگوتایپ، حریم و کاربرد نادرست',en:'Sign, logotypes, clear space, misuse'}},
   color:{fa:'رنگ',en:'Color',d:{fa:'پالت و نسبت استفاده',en:'Palette and proportion'}},

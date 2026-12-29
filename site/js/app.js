@@ -136,7 +136,12 @@ const body = {
   'brand-logic': () => `<ol class="chain" data-see><li class="track" aria-hidden="true"><i></i></li>${B.logic.map(x => `<li>${t(x)}</li>`).join('')}</ol>`,
   'brand-role': () => `<dl class="defs">${pair(B.role)}</dl>`,
   'brand-actors': () => `<dl class="defs">${pair(B.actors)}</dl>`,
-  'brand-values': () => B.values.map((v, i) => `<details${i ? '' : ' open'}><summary><b>${t(v.t)}</b><span>${t(v.s)}</span></summary><div class="in"><h3>${t(T.ui.action)}</h3><ul>${v.l.map(x => `<li>${t(x)}</li>`).join('')}</ul></div></details>`).join(''),
+  'brand-values': () => B.values.map(v => `<section class="brand-value">
+    <h3>${t(v.t)}</h3>
+    <div><p>${t(v.s)}</p><h4>${t(T.ui.action)}</h4>
+      <ul>${v.l.map(x => `<li>${t(x)}</li>`).join('')}</ul>
+    </div>
+  </section>`).join(''),
   'brand-principles': () => `<dl class="defs">${pair(B.principles)}</dl>`,
   'brand-personality': () => `<div class="two arch">${[0, 1].map(i => `<div class="stage ${i ? 'soft' : 'dark'}">${i ? '' : img(`dl/pattern/nil-pattern-${lang === 'fa' ? 'A7' : 'A4'}.svg`)}<b>${t(B.arch[i][0])}</b><p>${t(B.arch[i][1])}</p></div>`).join('')}</div>`,
   'brand-story': () => `<div class="why">${B.why.map(([a, b]) => `<div><b>${a}</b><p>${t(b)}</p></div>`).join('')}</div>`,
@@ -289,7 +294,113 @@ function guardrailsView() {
   </article>`;
 }
 
-const chapterView = c => { const C = pages[c];
+const verbal = T.verbal;
+for (const { id, title, en } of verbal.sections) {
+  T.sec[id] = { t: name(title.replace(/^[۰-۹]+\. /, ''), en) };
+}
+
+function verbalView() {
+  const { values, voice, audiences, story, tone, words } = verbal;
+  const paragraphs = texts => texts.map(text => `<p>${text}</p>`).join('');
+  const prose = texts => `<div class="v-prose">${paragraphs(texts)}</div>`;
+  const heading = title => `<h3>${title}</h3>`;
+  const passage = ([title, ...texts]) => heading(title) + prose(texts);
+  const number = i => i.toLocaleString('fa');
+  function term(text) {
+    const split = text.indexOf(':') + 1;
+    return `<b>${text.slice(0, split)}</b>${text.slice(split)}`;
+  }
+  const lines = items => `<div class="v-lines">${items.map(x => `<p>${term(x)}</p>`).join('')}</div>`;
+  const rows = items => `<dl class="v-rows">${items.map(([title, ...texts], i) =>
+    `<div${items === voice.items ? ` id="verbal-voice-${i+1}"` : ''}><dt>${title}${items === voice.items ? sound(i) : ''}</dt><dd>${paragraphs(texts)}</dd></div>`).join('')}</dl>`;
+  function sound(i) {
+    // Abstract ink strokes for each navigation link, not measured audio.
+    const strokes = Array.from({length: 21}, (_, n) => {
+      const t = n / 20;
+      const h = 2 + 41 * Math.sin(Math.PI * t) ** 2 * (.66 + .34 * Math.cos((n - 10) * (i + 1) * .32));
+      return `<path d="M${2+n*4.8} ${46-h}v${2*h}"/>`;
+    });
+    return `<svg aria-hidden="true" viewBox="0 0 100 92" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">${strokes.join('')}</svg>`;
+  }
+  function quality([label], i) {
+    return `<a href="#verbal-voice-${i+1}">${sound(i)}${label.split(' ').slice(1).join(' ')}</a>`;
+  }
+  function chart(axes) {
+    return `<div>${axes.map((axis, i) => {
+        const [right, left] = axis.split(/[○●][○●─\s]*[○●]/);
+        const dots = axis.match(/[○●]/g);
+        const base = tone.default.axes[i].match(/[○●]/g).indexOf('●');
+        return `<div class="v-axis" role="img" aria-label="${axis}">
+          <span>${right.trim()}</span><div>${dots.map((dot,j) => `<i class="${base === j ? 'baseline ' : ''}${dot === '●' ? 'target' : ''}"></i>`).join('')}</div><span>${left.trim()}</span>
+        </div>`;
+      }).join('')}</div>`;
+  }
+  function profile({ title, axes, note }) {
+    return `<figure class="v-profile"><figcaption>${title}</figcaption>${chart(axes)}</figure>${prose([note])}`;
+  }
+  function channel({ title, intro, examples, axes }, i) {
+    const links = tone.channels.map((item,k) =>
+      `<a href="#verbal-tone-${k+1}" aria-label="${item.title}" title="${item.title}" ${k===i ? 'aria-current="location"' : ''}>${number(k+1)}</a>`).join('');
+    return `<section class="v-channel" id="verbal-tone-${i+1}">
+      <header><h4>${title}</h4><nav aria-label="نقاط تماس">${links}</nav></header>
+      <div class="v-context">
+        <p>${intro}</p>
+        <div class="v-scale">${chart(axes)}
+          <label class="v-compare"><input type="checkbox">مقایسه با لحن غالب نیل</label>
+        </div>
+      </div>
+      <div class="v-examples">${examples.map(text => {
+        const split = text.indexOf(':') + 1;
+        return `<div><b>${text.slice(0, split)}</b><p>${text.slice(split).trim()}</p></div>`;
+      }).join('')}</div>
+    </section>`;
+  }
+  function glossary({ title, intro, rows: [labels, ...entries] }) {
+    return `${passage([title, intro])}<table aria-label="${title}">
+      <thead><tr>${labels.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead>
+      <tbody>${entries.map(([key,...cells]) => `<tr><th scope="row"><bdi>${key}</bdi></th>
+        ${cells.map((x,i) => `<td data-label="${labels[i+1]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  const [foundation, opening, ...rest] = values.foundation;
+  const [tagTitle, before, tagline, after] = story.tag;
+  const blocks = [
+    heading(foundation) + `<p class="v-opening">${opening}</p>` + prose(rest) + passage(values.intro)
+      + `<dl class="v-rows">${values.items.map(([title, origin, text]) =>
+        `<div><dt>${title}<small>${origin}</small></dt><dd><p>${text}</p></dd></div>`).join('')}</dl>`,
+    prose([voice.intro]) + rows(voice.items),
+    prose([audiences.intro]) + rows(audiences.items),
+    prose([story.intro]) + rows(story.items) + passage([tagTitle, before])
+      + `<p class="v-tag"><span>${tagline}</span></p>` + prose([after]),
+    prose([tone.intro])
+      + heading(tone.dominant)
+      + profile(tone.default) + passage(tone.touchpoints)
+      + tone.channels.map(channel).join('') + passage(tone.community),
+    prose([words.intro]) + `<div class="v-find">${art(V.pic[6].s, V.pic[6].vb, 'aria-hidden="true"')}<input type="search" aria-label="جست‌وجو در واژه‌نامه" placeholder="جست‌وجو در واژه‌نامه"><output></output></div>`
+      + words.tables.map(table => `<div class="v-dictionary">${glossary(table)}</div>`).join('') + passage(words.writing.slice(0,2))
+      + lines(words.writing.slice(2,-1)) + prose(words.writing.slice(-1))
+  ];
+  const iso = T.updated.verbal;
+  return `<article class="chapter" data-page="verbal">
+    <div class="verbal" lang="fa" dir="rtl">
+      <header class="v-index">
+        <div>
+          <h1><span>${verbal.title}</span></h1>
+          <div class="v-edition"><time datetime="${iso}">از ${dateFormats.fa.format(new Date(iso))}</time><span>${verbal.edition}</span></div>
+          <nav class="v-sound" aria-label="ویژگی‌های صدای نیل">${voice.items.map(quality).join('')}</nav>
+        </div>
+        <nav class="v-contents" aria-label="${verbal.contents}">
+          <b>${verbal.contents}</b>${verbal.sections.map(({id,title}) => `<a href="#${id}">${title}</a>`).join('')}
+        </nav>
+      </header>
+      ${verbal.sections.map(({id,title},i) => `<section class="sec" id="${id}">
+        <h2><span>${number(i+1)}.</span> ${title.slice(title.indexOf(' ')+1)}</h2>${blocks[i]}
+      </section>`).join('')}
+    </div></article>`;
+}
+
+const chapterView = c => {
+  if (c === 'verbal') return verbalView();
+  const C = pages[c];
   return `<article class="chapter" data-page="${c}">${chapterHeader(c)}${c === 'skills' ? skillTable() : C.soon ? `<div class="lead empty">${C.p ? `<p>${t(C.p)}</p>` : ''}<p>${t(T.ui.empty)}</p></div>` : ''}${secsOf(c).map((s,i) => { const d = T.sec[s]; return `<section class="sec${c === 'element' ? ' essay' : ''}" id="${s}">${c === 'element' ? `<span class="folio" aria-hidden="true">${numberLabel(i+1)}</span>` : ''}<h2>${t(d.t)}</h2>${d.p ? `<div class="${/worldview|purpose/.test(s) ? 'say' : 'lead'}">${t(d.p).map(p => `<p>${p}</p>`).join('')}</div>` : ''}${body[s] ? body[s]() : ''}</section>`; }).join('')}</article>`; };
 
 let cur = null, spy = [], lock = 0;
@@ -411,7 +522,7 @@ const into = (el, html) => { const d = document.createElement('template'); d.inn
 function setLang(l) {
   const hold = scrollY > 40 && $$('main .title,main .sec>*,.index li').find(e => e.getBoundingClientRect().bottom > 130), y = hold && hold.getBoundingClientRect().top;
   lang = l; try { localStorage.setItem('nil-text', l); } catch {}
-  labels(); into($('main'), viewHTML(cur));
+  labels(); if (cur !== 'verbal') into($('main'), viewHTML(cur));
   if (hold && hold.isConnected) scrollBy({ top: hold.getBoundingClientRect().top - y, behavior: 'instant' });
   mark();
 }
@@ -441,7 +552,7 @@ function mark() {
 function route(first) {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'home';
   const legacyElement = new Map([['element-worlds','element-light'],['element-role','element-origin'],['element-recognition','element-uses'],['element-essence','element-rules'],['element-path','element-rules']]);
-  const h = legacyElement.get(hash) || (['skills-chatgpt', 'skills-claude'].includes(hash) ? 'skills' : hash), isSec = Object.hasOwn(T.sec, h), view = isSec ? h.split('-')[0] : (paths.has(h) ? h : 'home');
+  const h = legacyElement.get(hash) || (['skills-chatgpt', 'skills-claude'].includes(hash) ? 'skills' : hash), isSec = Object.hasOwn(T.sec, h) || /^verbal-(?:voice-[1-5]|tone-[1-6])$/.test(h), view = isSec ? h.split('-')[0] : (paths.has(h) ? h : 'home');
   const fresh = !articles.some(a => a.dataset.page === view);
   const samePage = view === cur;
   if (fresh) show(view, first);
@@ -466,7 +577,24 @@ function sweep(c) { // the construction wipes in once, then rests where half of 
   const f = n => { if (!c._run) return; const k = Math.min(1, (n - t0) / D), e = k < .62 ? (1 - (1 - k / .62) ** 3) * 100 : 100 - (1 - Math.cos(Math.PI * (k - .62) / .38)) / 2 * 50; setX(c, e.toFixed(2)); if (k < 1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
+function wireVerbal() {
+  const normalize = s => s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s‌ٔ]/g,'');
+  const field = $('.v-find input');
+  const entries = $$('.v-dictionary tbody tr').map(row => [row, normalize(row.textContent)]);
+  field.oninput = () => {
+    const query = normalize(field.value);
+    let count = 0;
+    for (const [row, text] of entries) {
+      row.hidden = !text.includes(query);
+      if (!row.hidden) count++;
+    }
+    $$('.v-dictionary').forEach(group => group.hidden = !queryIsVisible(group));
+    $('.v-find output').textContent = query ? count.toLocaleString('fa') + ' نتیجه' : '';
+  };
+  function queryIsVisible(group) { return !!$('tbody tr:not([hidden])', group); }
+}
 function wire() {
+  if (cur === 'verbal') wireVerbal();
   clearBoard?.();
   const board = $('.use-board');
   clearBoard = board ? enableBoard(board) : null;
