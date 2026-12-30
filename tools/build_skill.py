@@ -9,7 +9,7 @@ site = root / 'site'
 skill = root / 'skills/nil-brand-core'
 refs = skill / 'references'
 data = json.loads(subprocess.check_output([
-    'node', '-e', "global.window={};require('./site/js/content.js');console.log(JSON.stringify(window.T))"
+    'node', '-e', "global.window={};require('./site/js/content.js');require('./site/js/verbal.js');console.log(JSON.stringify(window.T))"
 ], cwd=root))
 
 
@@ -57,6 +57,74 @@ for key, value in data['sec'].items():
     if key == 'element-mirror':
         element.extend(lines(mirror['people']))
 (refs / 'element.md').write_text('\n\n'.join(element) + '\n', encoding='utf8')
+
+# Keep official numbering and the two languages together for evidence-based reviews.
+guard = data['guardrails']
+rules = ['# مرزهای نیل | NIL Guardrails', *guard['intro'], *guard['introEn']]
+number = 0
+for area in guard['areas']:
+    rules.append(f"## {area['id']} · {area['t']['fa']} / {area['headingEn']}")
+    assert len(area['rules']) == len(area['rulesEn'])
+    for (fa, detail), (en, english) in zip(area['rules'], area['rulesEn']):
+        number += 1
+        rules.extend([f'### G{number:02} · {fa}', detail, f'**{en}**', english])
+(refs / 'guardrails.md').write_text('\n\n'.join(rules) + '\n', encoding='utf8')
+
+# Preserve the Persian source including examples, distinctions and spelling.
+v = data['verbal']
+guide = ['# ' + v['title'], v['edition'],
+         'Use the Persian text as the source. English labels aid navigation. '
+         'In each scale the first pole is on the right. ● marks the suggested position. '
+         'Examples illustrate wording only. Verify operational details from the brief.']
+
+
+def passage(items):
+    guide.extend(['### ' + items[0], *items[1:]])
+
+
+def axes(items):
+    guide.append('\n'.join('- ' + item for item in items))
+
+
+for part in v['sections']:
+    key = part['id']
+    guide.append(f"## {key} · {part['title']} / {part['en']}")
+    content = v[key.removeprefix('verbal-')]
+    if key == 'verbal-values':
+        passage(content['foundation'])
+        passage(content['intro'])
+        for title, origin, text in content['items']:
+            guide.extend(['#### ' + title, origin, text])
+    elif key in ('verbal-voice', 'verbal-audiences', 'verbal-story'):
+        guide.append(content['intro'])
+        for item in content['items']:
+            passage(item)
+        if key == 'verbal-story':
+            passage(content['tag'])
+    elif key == 'verbal-tone':
+        base = content['default']
+        guide.extend([content['intro'], '### ' + content['dominant'], base['title']])
+        axes(base['axes'])
+        guide.append(base['note'])
+        passage(content['touchpoints'])
+        for channel in content['channels']:
+            guide.extend(['#### ' + channel['title'], channel['intro']])
+            axes(channel['axes'])
+            guide.extend(channel['examples'])
+        passage(content['community'])
+    elif key == 'verbal-words':
+        guide.append(content['intro'])
+        for table in content['tables']:
+            passage([table['title'], table['intro']])
+            labels, *entries = table['rows']
+            for row in entries:
+                assert len(row) == len(labels)
+                guide.append('\n'.join(f'- **{label}** — {cell}' for label, cell in zip(labels, row)))
+        passage(content['writing'])
+    else:
+        raise ValueError(f'Unmapped verbal section: {key}')
+(refs / 'verbal.md').write_text('\n\n'.join(guide) + '\n', encoding='utf8')
+
 
 visual = '# NIL Visual Guideline 0.1 · Brandbook\n\n'
 extra = {

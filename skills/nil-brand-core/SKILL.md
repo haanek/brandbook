@@ -1,11 +1,11 @@
 ---
 name: nil-brand-core
-description: Create, adapt or review Persian and English copy, proposals, visuals and brand decisions for NIL (نیل), NIL Group, Card, Business and Experience. Use for هویت برند نیل, بررسی انطباق با برندبوک نیل and NIL community or partnership briefs. Avoid unrelated meanings of nil. Includes NIL mirror and reflection concepts (المان نیل، آینه و بازتاب).
+description: Create, adapt or review Persian and English copy, proposals, visuals and brand decisions for NIL (نیل), NIL Group, Card, Business and Experience. Use for هویت برند نیل, بررسی انطباق با برندبوک نیل and NIL community or partnership briefs. Avoid unrelated meanings of nil. Covers NIL guardrails, voice, channel tone, vocabulary and mirror (مرزهای نیل، هویت کلامی، لحن، واژه‌نامه، نماد و آینه).
 ---
 
 # NIL Brand Core
 
-Use the NIL Brand Platform and Visual Guideline 0.1 in this package. Respond in the requested language, defaulting to the user's. Keep the requested deliverable usable on its own.
+Use the packaged NIL platform, guardrails, verbal identity and visual guidelines. Respond in the requested language, defaulting to the user's. Keep the requested deliverable usable on its own.
 
 ## Deliver the requested result
 
@@ -15,7 +15,7 @@ Use the NIL Brand Platform and Visual Guideline 0.1 in this package. Respond in 
    - **Review** → Lead with the most consequential finding. For multiple findings use a compact list or table with location, evidence, rule and replacement. If asked to fix the draft, provide the corrected version too.
    - **Decide** → Give a recommendation, the strongest supporting evidence and the assumption most likely to change it. Compare alternatives on the same criteria.
    - **Make a file** → Use available creation tools to produce the requested format, preserve editability when requested and attach the result. Inspect the export when possible. If file creation is unavailable, give usable content and specify what remains.
-3. Before delivery, compare names, numbers, dates, eligibility and commitments against the brief. Check the requested length, file format and scope. Keep review notes outside public-facing copy. State any material verification gap without adding a process recap.
+3. Apply the guardrails to the proposed outcome. For copy, select the audience and touchpoint before drafting and check wording against the glossary. Before delivery, compare names, numbers, dates, eligibility and commitments against the brief. Check the requested length, file format and scope. Keep review notes outside public-facing copy. State any material verification gap without adding a process recap.
 
 ## Choose the right context
 
@@ -29,7 +29,15 @@ NIL enters an existing world. Understand what connects people there, what their 
 
 For a decision or partnership, distinguish Rahbar (راه‌بر), Hamrah (هم‌راه) and Merchant (مرچنت). Identify who benefits and who bears costs. Test the proposal against authenticity, choosing beyond, openness and peace-seeking using the behaviors in Platform. If the only benefit is access to a list of customers, surface the missing value for members. Recommend a concrete change or an experiment and flag assumptions.
 
-For writing, interpret «اقتدار آرام» as clear, assured language grounded in facts. Start with the reader's situation or action. Explain the real benefit in everyday language. Adapt the register to the community. Avoid unsupported superlatives. These are editorial interpretations. The verbal identity chapter is unfinished. Preserve the difference between a planned service and an available one. In translation use natural equivalents and preserve brand names and roles.
+## Apply the guardrails before creating
+
+Read [NIL guardrails](references/guardrails.md) for every NIL task, including visuals and partnership mechanics. Check all four areas. G01–03 require an existing community and protect the Rahbar’s role. G04–06 govern associations and positioning. G07–09 put communities at the center of the narrative. G10–12 preserve roles, equality and independence. If a brief conflicts, preserve its legitimate goal and change the conflicting mechanism. For example, replace a recruitment quota with a proposal for a Rahbar-led experience for an existing group. Explain a material constraint separately from the copy.
+
+## Write in NIL’s voice
+
+Read [Verbal identity](references/verbal.md) for any language, including text on visuals. Use verbal-values and verbal-voice for متین، لطیف، تمام، پذیرا و رِند. Use verbal-audiences to identify the relationship in this message, including شریک تجاری as distinct from مرچنت. Follow verbal-story for brand narratives. When defining NIL in Persian, keep «خدمات مالی بر پایهٔ کامیونیتی» exact. Campaign slogans are temporary. Do not invent an approved translation.
+
+Choose the closest of six verbal-tone profiles by purpose, then adjust for context and community language. Use the four axes and paired examples as guidance. For product errors state the known status and next action. Support dialogue may use natural spoken Persian. Keep financial commitments and legal text precise and standard. Never infer actual services, amounts or timelines from examples. Use verbal-words for meanings, preferred and unsuitable terms, spelling, half-spaces and هٔ. Apply Persian orthography to Persian only. Translate meaning and register naturally.
 
 ## Design with reflection
 
@@ -51,7 +59,7 @@ When introducing the mirror, pair it with NIL’s name and official sign. Rely o
 
 For creation, deliver the requested work first. Mention only consequential assumptions or unresolved production issues. For review, locate each issue, cite the matching section or diagram, explain the impact and give a specific edit. Distinguish confirmed violations, recommendations and items that cannot be verified. Inspect rendered files when possible. A screenshot cannot establish the exact font or original color values. Do not certify uninspected work.
 
-The brandbook has no complete verbal, composition, illustration, presentation, workplace or product system. No minimum logo size, official sign meaning or logo motion is specified. Label new solutions as proposals. Use nilcard.ir for NIL’s website. If sources disagree on other details, confirm the intended source before finalizing.
+The brandbook has no complete composition, illustration, presentation, workplace or product system. No minimum logo size, official sign meaning or logo motion is specified. Label new solutions as proposals. Use nilcard.ir for NIL’s website. If sources disagree on other details, confirm the intended source before finalizing.
 
 ## Examples of judgment
 

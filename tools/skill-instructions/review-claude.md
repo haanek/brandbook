@@ -4,6 +4,7 @@ Identify the latest version of each item. Keep the brief, draft claims and brand
 
 <evidence>
 Anchor each finding in a short quotation or visible detail with its location. Match it to a named reference section. Check for exceptions and missing context before assigning status. Group recurring findings and preserve their page numbers. For revised files distinguish resolved issues from those still present.
+For each artifact, separate evidence of a numbered guardrail conflict from a channel-specific tone preference. Cite the applicable verbal section and check exceptions before proposing a correction.
 </evidence>
 
 <response>

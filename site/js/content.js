@@ -16,7 +16,7 @@ updated: {
   guardrails: '2026-12-26', verbal: '2026-12-30', logo: '2026-12-26',
   color: '2026-12-26', typography: '2026-12-26', pattern: '2026-12-26',
   icon: '2026-12-26', photography: '2026-12-26', element: '2026-12-26',
-  stationery: '2026-12-26', product: '2026-12-26', skills: '2026-12-26',
+  stationery: '2026-12-26', product: '2026-12-26', skills: '2026-12-30',
   download: '2026-12-19'
 },
 // Order here is the order everywhere: menu and contents. soon:1 marks a chapter with no content yet.
@@ -44,11 +44,11 @@ skills:{
   guide:{fa:'راهنمای نصب',en:'Installation guide'},
   rows:[{
     name:'NIL Brand Core',
-    description:{fa:'متن و پیشنهاد همکاری را بر اساس اصول نیل بنویسید یا طرح‌ها را از نظر هماهنگی با هویت بصری برند بررسی کنید.',en:'Draft copy and partnership proposals in line with NIL’s principles, or check designs against its visual identity.'},
+    description:{fa:'متن و پیشنهاد همکاری را با توجه به مرزهای نیل و لحن مناسب هر مخاطب بنویسید و طرح‌ها را با هویت بصری نیل هماهنگ کنید.',en:'Write copy and proposals that respect NIL’s guardrails and match the audience’s tone. Align designs with NIL’s visual identity.'},
     ChatGPT:'nil-brand-core.zip', Claude:'nil-brand-core-claude.zip'
   },{
     name:'NIL Brand Review',
-    description:{fa:'قبل از انتشار، متن، طرح یا ارائه را بررسی کنید. برای هر ایراد، محل، قاعدهٔ مرتبط و راه اصلاح را ببینید.',en:'Check copy, designs or slides before publication. See where each issue occurs, which rule applies and how to fix it.'},
+    description:{fa:'پیش از انتشار، متن، طرح یا ارائه را با مرزها و هویت کلامی و بصری نیل بسنجید. برای هر ایراد، محل، قاعدهٔ مرتبط و راه اصلاح را ببینید.',en:'Review copy, designs or slides against NIL’s guardrails, voice and visual identity. See where each issue occurs, which rule applies and how to fix it.'},
     ChatGPT:'nil-brand-review.zip', Claude:'nil-brand-review-claude.zip'
   }]
 },
