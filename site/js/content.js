@@ -13,7 +13,7 @@ home:{ title:{fa:'برندبوک<br>نیل',en:'NIL<br>Brandbook' } },
 // Last section-specific edit in Tehran (YYYY-MM-DD).
 updated: {
   brand: '2026-12-29', architecture: '2026-12-26', subbrand: '2026-12-26',
-  guardrails: '2026-12-26', verbal: '2026-12-29', logo: '2026-12-26',
+  guardrails: '2026-12-26', verbal: '2026-12-30', logo: '2026-12-26',
   color: '2026-12-26', typography: '2026-12-26', pattern: '2026-12-26',
   icon: '2026-12-26', photography: '2026-12-26', element: '2026-12-26',
   stationery: '2026-12-26', product: '2026-12-26', skills: '2026-12-26',
