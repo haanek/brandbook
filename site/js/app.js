@@ -216,23 +216,89 @@ function indexNodes(nodes, parents = []) {
 indexNodes(roots);
 // Visual identity stops at the page. Section anchors remain available in the article.
 const menuSections = id => paths.get(id)?.some(n => n.id === 'visual') ? [] : secsOf(id);
-const order = [...paths.keys()].filter(id => id !== 'home');
+// Home artwork shares a 400 × 500 canvas and the book's existing palette.
+function homePreviews() {
+  const green = '#95c83d';
+  const repeat = (count, draw) => Array.from({length:count}, (_,i) => draw(i)).join('');
+  const frame = shapes => `<svg width="100%" height="100%" viewBox="0 0 400 500" fill="none" stroke="white" stroke-width="2">${shapes}</svg>`;
+  const dot = (x,y,r=8,color=green) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="none"/>`;
+  const oval = (x,y,w,h,angle=0,color='white') => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" transform="rotate(${angle} ${x} ${y})" stroke="${color}"/>`;
+  const box = (x,y,w,h,r=0,color='white') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" stroke="${color}"/>`;
+  const line = (d,color='white',width=2) => `<path d="${d}" stroke="${color}" stroke-width="${width}"/>`;
+  const radial = (count,shape) => repeat(count,i=>`<g transform="rotate(${360*i/count} 200 250)">${shape(i)}</g>`);
+  const sound = (n,cycles) => frame(repeat(n,i=>{
+    const t=i/(n-1), h=5+120*Math.sin(Math.PI*t)*(.12+.88*Math.cos(cycles*Math.PI*t)**2);
+    return line(`M${36+t*328} ${250-h}v${2*h}`,t<.5?'white':green,160/n);
+  }));
+  const emblem = (v,tag=green,width=64) => `<svg width="${width}%" viewBox="${v.vb}" style="--tag:${tag}" fill="currentColor">${v.s}</svg>`;
+  const pattern = id => img('dl/pattern/nil-pattern-'+id+'.svg');
+  const previews = {
+    brand:pattern('A3'),
+    'architecture-group':frame(repeat(4,i=>line(`M200 ${75+i*65}l146 76-146 76-146-76Z`,i===1?green:'white',i===1?5:2))),
+    architecture:frame(line('M200 135V230M75 310V230H325V310M200 230V310')+dot(200,135,40)+repeat(3,i=>box(40+125*i,310,70,70,35))),
+    guardrails:frame(repeat(12,i=>line(`M${46+i*28} ${86+Math.abs(i-5.5)*12}v${328-Math.abs(i-5.5)*24}`,i===3||i===8?green:'white',i===3||i===8?6:2))+dot(200,250,10)),
+    guidelines:frame(radial(16,i=>oval(200,174,25,83,0,i%4===0?'white':green))),
+    element:'<div class="line-peek"></div>',
+    verbal:sound(55,4),
+    visual:frame(repeat(16,i=>box(57+i%4*76,107+Math.floor(i/4)*76,58,58,i%3===0?29:0,i%3===0?green:'white'))),
+    applications:frame(repeat(5,i=>box(52+28*i,170-22*i,184,250,14,i===4?green:'white'))),
+    product:frame(box(107,80,186,340,32)+line('M172 101H228M172 400H228')+box(130,179,140,96,12,green)+dot(158,207,10)+line('M145 251H211',green,5)),
+    skills:frame(radial(24,i=>line('M200 92V195',i%3===0?'white':green,i%3===0?6:2))+dot(200,250,24)),
+    download:pattern('A5'), photography:img('img/photo/market.webp'),
+    logo:`<div style="width:52%">${sign()}</div>`,
+    color:'<div style="width:100%;height:100%;background:linear-gradient(0deg,#95c83d 10%,#000 10%)"></div>',
+    typography:'<div style="font-weight:900;font-size:min(13vw,190px);line-height:1.5">یک</div>',
+    pattern:pattern('B2'), icon:emblem(V.pic[2],green,52),
+    subbrand:emblem(V.exp[1],'#ff6e6e',66),
+    'subbrand-business':emblem(V.biz[2],'#54bfed'),
+    'subbrand-experience':emblem(V.exp[2],'#ff6e6e'),
+    stationery:`<div style="width:56%">${logo('fa')}</div>`,
+    'stationery-card':frame(box(50,160,300,180,12)+dot(285,214,24)+line('M82 283H174M82 303H207')),
+    'stationery-letterhead':frame(box(86,88,228,324)+dot(268,130,16)+repeat(6,i=>line(`M118 ${196+i*20}h${i===5?90:164}`))),
+    'stationery-envelope':frame(box(43,151,314,198,8)+line('M44 154L200 272L356 154',green,4)+line('M44 347L161 244M356 347L239 244')),
+    'download-logo':`<div style="width:65%">${logo('bi')}</div>`,
+    'download-font':'<div style="font:800 82px Mark,Yekan">Aa</div>',
+    'download-stationery':emblem(V.pic[4]), 'download-pattern':pattern('A7'),
+    'download-pictogram':emblem(V.pic[1]), 'download-photo':img('img/photo/travel.webp'),
+    'brand-essence':frame(dot(200,250,52)+repeat(5,i=>oval(200,250,72+i*20,72+i*20))),
+    'brand-worldview':frame(oval(200,250,155,155)+repeat(7,i=>oval(200,250,22+i*18,155,0,green))+line('M45 250H355')),
+    'brand-purpose':frame(radial(8,()=>line('M200 48V173L182 155M200 173L218 155'))+dot(200,250,31)),
+    'brand-logic':frame(line('M55 360L345 140')+repeat(5,i=>dot(55+i*72.5,360-i*55,8+4*i,i===4?green:'white'))),
+    'brand-role':pattern('A2'),'brand-actors':emblem(V.pic[0]),
+    'brand-values':frame(radial(4,i=>oval(200,177,76,76,0,i%2?green:'white'))),
+    'brand-principles':frame(repeat(9,i=>line(`M55 ${114+34*i}h290`,i===4?green:'white',i===4?8:2))),
+    'brand-personality':pattern('A4'),'brand-story':pattern('A1'),
+    'element-origin':frame(oval(146,250,110,110)+oval(254,250,110,110,0,green)+dot(200,250)),
+    'element-light':frame(line('M0 250H400')+line('M50 75L173 250L330 75',green,4)+dot(173,250)),
+    'element-mirror':frame(repeat(10,i=>oval(200,250,106,164,9*i,i%2?green:'white'))),
+    'element-uses':frame(repeat(6,i=>`<g transform="rotate(${(i-3)*14} 200 395)">${box(147,106,106,215,8,i%2?green:'white')}</g>`)),
+    'element-rules':frame(repeat(6,i=>line(`M${70+i*52} 120v260`,i%2?green:'white',3))+box(44,94,312,312)),
+    'verbal-values':frame(radial(3,()=>oval(200,171,89,89,0,green))),
+    'verbal-voice':sound(37,7),'verbal-audiences':frame(radial(6,()=>dot(200,122,22,'white'))+dot(200,250,58)),
+    'verbal-story':frame(repeat(11,i=>line(`M-8 ${100+18*i}H100C210 ${100+18*i} 190 ${220+18*i} 300 ${220+18*i}H408`,i%3?green:'white'))),
+    'verbal-tone':frame(repeat(4,i=>line(`M65 ${148+i*68}h270`)+dot([200,132,65,268][i],148+i*68,14))),
+    'verbal-words':'<div style="font:900 80px Yekan">کلمه</div>'
+  };
+  previews['guardrails-growth'] = frame(oval(200,250,146,146)+radial(9,()=>dot(200,151,13))+radial(4,()=>dot(200,205,13,'white')));
+  previews['guardrails-positioning'] = frame(box(80,130,240,240)+line('M200 60V440M10 250H390')+dot(200,250,44));
+  previews['guardrails-narrative'] = frame(repeat(6,i=>oval(95+36*i,250,24+i*8,38+i*22,0,i===5?green:'white')));
+  previews['guardrails-relationships'] = frame(line('M200 112L65 342H335Z')+dot(200,112,28)+dot(65,342,28)+dot(335,342,28)+dot(200,265,14,'white'));
+  return previews;
+}
 
-/* ---------- views ---------- */
-const PEEK = { element: `<div class="line-peek" aria-hidden="true"></div>`, photography: img('img/photo/market.webp'), brand: img('dl/pattern/nil-pattern-A3.svg'), logo: `<div style="width:52%">${sign()}</div>`, color: '<div style="width:100%;height:100%;background:linear-gradient(0deg,#95c83d 10%,#000 10%)"></div>', typography: '<div style="font-weight:900;font-size:min(13vw,190px);line-height:1.5">یک</div>', pattern: img('dl/pattern/nil-pattern-B2.svg'), icon: `<svg viewBox="${V.pic[2].vb}" fill="currentColor" width="52%">${V.pic[2].s}</svg>`, subbrand: `<svg viewBox="${V.exp[1].vb}" width="66%" style="--tag:#ff6e6e">${V.exp[1].s}</svg>`, stationery: `<div style="width:56%">${logo('fa')}</div>`, download: img('dl/pattern/nil-pattern-A5.svg') };
 function homeIndex(nodes, groupId) {
   return `<ul${groupId ? ` id="index-${groupId}" hidden` : ''}>${nodes.map(({ id, children, label }) => {
     const sections = menuSections(id);
     if (children || sections.length) {
       const submenu = children ? homeIndex(children, id) : `<ul id="index-${id}" hidden>${sections.map(key =>
-        `<li><a href="#${key}" data-c="${id}">${t(T.sec[key].t)}</a></li>`).join('')}</ul>`;
+        `<li><a href="#${key}" data-c="${key}">${t(T.sec[key].t)}</a></li>`).join('')}</ul>`;
       return `<li><button type="button" data-c="${id}" aria-expanded="false" aria-controls="index-${id}">${t(label)}</button>${submenu}</li>`;
     }
     return `<li class="${pages[id].soon ? 'soon' : ''}"><a href="#${id}" data-c="${id}">${t(label)}</a></li>`;
   }).join('')}</ul>`;
 }
 const homeView = () => `<div class="chapter"><section class="cover"><div class="big">${sign()}</div><div class="covertext"><h1>${t(T.home.title)}</h1></div></section>
-  <nav class="index" aria-label="${t(T.ui.contents)}">${homeIndex(roots.filter(n => n.id !== "home"))}<div class="peek" aria-hidden="true">${order.map((c, i) => `<div data-c="${c}" class="${i ? '' : 'on'}">${PEEK[c] || `<div class="void">${wave}</div>`}</div>`).join('')}</div></nav></div>`;
+  <nav class="index" aria-label="${t(T.ui.contents)}">${homeIndex(roots.filter(n => n.id !== "home"))}<div class="peek" aria-hidden="true">${Object.keys(PEEK).map((c, i) => `<div data-c="${c}" class="${i ? '' : 'on'}">${PEEK[c]}</div>`).join('')}</div></nav></div>`;
 function skillTable() {
   const copy = T.skills, platforms = ['ChatGPT', 'Claude'];
   const base = 'https://github.com/haanek/brandbook/raw/refs/heads/main/skills/';
@@ -298,6 +364,8 @@ const verbal = T.verbal;
 for (const { id, title, en } of verbal.sections) {
   T.sec[id] = { t: name(title.replace(/^[۰-۹]+\. /, ''), en) };
 }
+
+const PEEK = homePreviews();
 
 function verbalView() {
   const { values, voice, audiences, story, tone, words } = verbal;
@@ -603,7 +671,7 @@ function wire() {
     const mv = e => { const r = c.getBoundingClientRect(); c._run = 0; setX(c, Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1)); };
     inp.addEventListener('pointerdown', e => { mv(e); const m = ev => mv(ev), u = () => { removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); }; addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u); }); });
   $$('[data-see]').forEach(e => seen.observe(e));
-  $$('.index [data-c]').forEach(a => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => $$('.peek>div').forEach(p => p.classList.toggle('on', p.dataset.c === (pages[a.dataset.c] ? a.dataset.c : $('a', a.parentElement)?.dataset.c))))));
+  $$('.index li > [data-c]').forEach(a => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => $$('.peek>div').forEach(p => p.classList.toggle('on', p.dataset.c === a.dataset.c)))));
 }
 const press = b => $$('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b));
 let toastT; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 1800); };
